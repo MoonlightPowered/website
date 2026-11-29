@@ -16,7 +16,7 @@ useSeoMeta({
 const { public: { sandroneUrl } } = useRuntimeConfig()
 
 // never fails because Sandrone does: per-project errors come back as `{ key, error: true }`
-const { data: summaries } = await useFetch<ReleaseSummary[]>('/api/downloads', { key: 'release-summaries', default: () => [] })
+const { data: summaries } = await useReleaseSummaries()
 
 function summaryOf(key: string) {
   const summary = summaries.value?.find(entry => entry.key === key)

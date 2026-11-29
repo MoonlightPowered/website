@@ -10,6 +10,6 @@ export function useDocsNavigation(projectKey: MaybeRefOrGetter<string | null | u
   const navigation = useDocsNavigationTree()
   return computed(() => {
     const key = toValue(projectKey)
-    return key ? projectNavigation(navigation.value, key) : []
+    return key ? withExactLinks(projectNavigation(navigation.value, key)) : []
   })
 }

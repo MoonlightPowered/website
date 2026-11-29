@@ -4,7 +4,8 @@ import UProseA from '@nuxt/ui/components/prose/A.vue'
 /**
  * Markdown link renderer. `jd:<project>[:<fully.qualified.Class[$Inner]>[#member]]` hrefs are
  * resolved against the runtime javadocs URL at render time and open in a new tab; every other
- * link is rendered by Nuxt UI's own prose link.
+ * link is rendered by Nuxt UI's own prose link. Javadoc link texts are identifiers without break opportunities
+ * (`CombatProfile.Builder#knockback(KnockbackFormula, Consumer)`), so they may break inside a word when they would overflow a narrow screen.
  */
 const props = defineProps<{
   href?: string
@@ -29,7 +30,7 @@ if (import.meta.dev && isJavadoc.value && !javadocUrl.value) {
     v-if="javadocUrl"
     :href="javadocUrl"
     target="_blank"
-    :class="props.class"
+    :class="['wrap-break-word', props.class]"
   >
     <slot />
   </UProseA>

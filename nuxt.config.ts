@@ -9,8 +9,19 @@ export default defineNuxtConfig({
     'motion-v/nuxt'
   ],
 
-  // The Sandrone mock (server/routes/__mock) is for local development only and never part of a production build.
   $production: {
+    /*
+     * Server-side rendering with response caching, no prerendering: URLs stay runtime settings.
+     * Production only: in development the cache would serve stale pages after content edits.
+     */
+    routeRules: {
+      '/': { swr: 3600 },
+      '/software/**': { swr: 3600 },
+      '/docs/**': { swr: 3600 },
+      '/javadocs': { swr: 3600 },
+      '/contribute': { swr: 3600 }
+    },
+    // The Sandrone mock (server/routes/__mock) is for local development only and never part of a production build.
     nitro: {
       ignore: ['routes/__mock/**']
     }
@@ -37,7 +48,9 @@ export default defineNuxtConfig({
 
   mdc: {
     highlight: {
-      noApiRoute: false
+      noApiRoute: false,
+      // Shared by the content build and runtime <MDC> rendering (e.g. the Dependency component).
+      langs: ['bash', 'shell', 'json', 'yaml', 'md', 'mdc', 'html', 'css', 'js', 'ts', 'vue', 'java', 'kotlin', 'groovy', 'xml']
     }
   },
 
@@ -60,15 +73,6 @@ export default defineNuxtConfig({
       githubUrl: 'https://github.com/MoonlightPowered',
       docsEditUrl: 'https://github.com/MoonlightPowered/website/edit/master/content'
     }
-  },
-
-  // Server-side rendering with response caching, no prerendering: URLs stay runtime settings.
-  routeRules: {
-    '/': { swr: 3600 },
-    '/software/**': { swr: 3600 },
-    '/docs/**': { swr: 3600 },
-    '/javadocs': { swr: 3600 },
-    '/contribute': { swr: 3600 }
   },
 
   compatibilityDate: '2026-06-30',

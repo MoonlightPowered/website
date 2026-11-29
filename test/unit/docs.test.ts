@@ -4,7 +4,8 @@ import {
   docsProjectNodes,
   filterProjectSurround,
   isInDocsProject,
-  projectNavigation
+  projectNavigation,
+  withExactLinks
 } from '../../app/utils/docs'
 
 // Shape returned by queryCollectionNavigation('docs') (checked against the dev server).
@@ -80,5 +81,15 @@ describe('filterProjectSurround', () => {
   it('keeps null ends and tolerates missing input', () => {
     expect(filterProjectSurround([null, last], 'selenium')).toEqual([null, last])
     expect(filterProjectSurround(null, 'selenium')).toEqual([])
+  })
+})
+
+describe('withExactLinks', () => {
+  it('marks every link of the tree as exact without changing the input', () => {
+    const tree = [{ title: 'A', path: '/docs/a', children: [{ title: 'B', path: '/docs/a/b' }] }]
+    const result = withExactLinks(tree)
+    expect(result[0]).toMatchObject({ path: '/docs/a', exact: true })
+    expect(result[0]!.children![0]).toMatchObject({ path: '/docs/a/b', exact: true })
+    expect(tree[0]).not.toHaveProperty('exact')
   })
 })

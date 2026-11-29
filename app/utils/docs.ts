@@ -60,3 +60,15 @@ export function filterProjectSurround<T extends { path?: string } | null | undef
 ): (T | null)[] {
   return (surround ?? []).map(item => (item && isInDocsProject(item.path, projectKey) ? item : null))
 }
+
+/**
+ * Marks every link of a navigation tree as `exact`. All docs pages share one catch-all route, so Vue Router's
+ * non-exact `isActive` would highlight the project home (`/docs/<key>`) on every page of the project.
+ */
+export function withExactLinks(items: readonly ContentNavigationItem[]): ContentNavigationItem[] {
+  return items.map(item => ({
+    ...item,
+    exact: true,
+    ...(item.children ? { children: withExactLinks(item.children) } : {})
+  }))
+}

@@ -5,6 +5,17 @@ export default defineAppConfig({
       warning: 'purple',
       neutral: 'zinc'
     },
+    prose: {
+      // Code block filename icons from the locally installed collections (the default would be vscode-icons).
+      codeIcon: {
+        java: 'i-simple-icons-openjdk',
+        kt: 'i-simple-icons-kotlin',
+        kts: 'i-simple-icons-gradle',
+        gradle: 'i-simple-icons-gradle',
+        maven: 'i-simple-icons-apachemaven',
+        xml: 'i-lucide-file-code'
+      }
+    },
     button: {
       slots: {
         base: 'font-semibold transition-all duration-200'
