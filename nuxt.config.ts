@@ -75,6 +75,27 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2026-06-30',
 
+  nitro: {
+    // Ship gzip and brotli copies of the static assets; the server picks one from Accept-Encoding.
+    compressPublicAssets: true
+  },
+
+  hooks: {
+    'build:manifest'(manifest) {
+      /*
+       * The landing page imports the hero shader (about 2.5 MB of JS) dynamically after its entrance
+       * animation (app/pages/index.vue). Without this, Nuxt emits a <link rel="prefetch"> for it in the
+       * page's HTML, so the download starts immediately and competes with the page's critical resources.
+       */
+      for (const chunk of Object.values(manifest)) {
+        if (chunk.src === 'components/HeroShaders.client.vue') {
+          chunk.prefetch = false
+          chunk.preload = false
+        }
+      }
+    }
+  },
+
   eslint: {
     config: {
       stylistic: {

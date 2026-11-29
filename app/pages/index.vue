@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
+
 definePageMeta({
   colorMode: 'dark'
 })
@@ -30,6 +32,28 @@ const heroTitle = computed(() => {
 })
 
 const { enterMotion, scrollMotion, staggerMotion } = useMotionPresets()
+
+/*
+ * The hero shader pulls in the `shaders` library (about 2.5 MB of JS). It is imported dynamically so it is
+ * its own chunk (not part of this page's chunk, which every NuxtLink to "/" prefetches), and only once the
+ * page has loaded and the hero entrance animation is over (last item: delay 0.65 s + 0.6 s), so the download
+ * never competes with first paint or with the hero text, which is the page's largest contentful paint.
+ */
+const HERO_ENTRANCE_MS = 1300
+const heroShaders = shallowRef<Component>()
+
+onMounted(() => {
+  const load = () => import('~/components/HeroShaders.client.vue').then((module) => {
+    heroShaders.value = module.default
+  })
+  const afterEntrance = () => window.setTimeout(() => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 1000 })
+    else load()
+  }, HERO_ENTRANCE_MS)
+
+  if (document.readyState === 'complete') afterEntrance()
+  else window.addEventListener('load', afterEntrance, { once: true })
+})
 </script>
 
 <template>
@@ -46,8 +70,15 @@ const { enterMotion, scrollMotion, staggerMotion } = useMotionPresets()
       }"
     >
       <template #top>
-        <Motion v-bind="staggerMotion(0)">
-          <HeroShaders class="absolute top-0 inset-x-0 opacity-15 h-full" />
+        <!-- Mounted once the shader chunk has loaded, so the fade-in still covers its appearance. -->
+        <Motion
+          v-if="heroShaders"
+          v-bind="staggerMotion(0)"
+        >
+          <component
+            :is="heroShaders"
+            class="absolute top-0 inset-x-0 opacity-15 h-full"
+          />
         </Motion>
 
         <GradientGlow class="top-0 w-2/3 h-1/2" />
