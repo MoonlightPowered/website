@@ -33,14 +33,13 @@ const closingLinks = computed(() => [
   ...(project.value.docs
     ? [{ label: 'Documentation', color: 'primary' as const, icon: 'i-mdi-book', to: `/docs/${project.value.key}` }]
     : []),
-  ...(project.value.javadocs ?? []).map(entry => ({
-    label: entry.label,
-    color: 'neutral' as const,
-    variant: 'soft' as const,
-    icon: 'i-mdi-code-braces',
-    to: javadocRoot(project.value, entry) ?? '',
-    target: '_blank' as const
-  })),
+  // javadocRoot is null while javadocs are disabled
+  ...(project.value.javadocs ?? []).flatMap((entry) => {
+    const to = javadocRoot(project.value, entry)
+    return to
+      ? [{ label: entry.label, color: 'neutral' as const, variant: 'soft' as const, icon: 'i-mdi-code-braces', to, target: '_blank' as const }]
+      : []
+  }),
   { label: 'Downloads', color: 'neutral' as const, variant: 'soft' as const, icon: 'i-mdi-download', to: `/downloads/${project.value.key}` }
 ])
 

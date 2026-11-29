@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { public: { sandroneUrl, discordUrl, githubUrl } } = useRuntimeConfig()
 const { data: projects } = useProjects()
+const { enabled: javadocsOn } = useJavadocUrl()
 
 const columns = computed(() => [
   {
@@ -15,7 +16,7 @@ const columns = computed(() => [
     label: 'Resources',
     children: [
       { label: 'Docs', to: '/docs' },
-      { label: 'Javadocs', to: '/javadocs' },
+      ...(javadocsOn ? [{ label: 'Javadocs', to: '/javadocs' }] : []),
       { label: 'Downloads', to: '/downloads' },
       { label: 'Build explorer', to: sandroneUrl, target: '_blank' }
     ]

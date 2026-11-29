@@ -23,10 +23,11 @@ const to = computed(() => {
   }
 })
 
-const javadocLinks = computed(() => (props.project.javadocs ?? []).map(entry => ({
-  label: entry.label,
-  to: javadocEntryRoot(props.project, entry) ?? ''
-})))
+// javadocEntryRoot is null while javadocs are disabled, so no link is produced
+const javadocLinks = computed(() => (props.project.javadocs ?? []).flatMap((entry) => {
+  const to = javadocEntryRoot(props.project, entry)
+  return to ? [{ label: entry.label, to }] : []
+}))
 
 const buttons = computed(() => {
   switch (props.mode) {

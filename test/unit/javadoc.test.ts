@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { javadocRoot, resolveJavadocLink } from '../../app/utils/javadoc'
+import { javadocsEnabled } from '../../shared/utils/javadocs-enabled'
 
 const base = 'https://repo.example/javadoc/releases'
 const selenium = {
@@ -63,5 +64,27 @@ describe('resolveJavadocLink', () => {
     expect(resolveJavadocLink('jd:none:a.B', projects, base)).toBeNull()
     expect(resolveJavadocLink('https://example.com', projects, base)).toBeNull()
     expect(resolveJavadocLink('jd:selenium:a.B', null, base)).toBeNull()
+  })
+})
+
+describe('javadocs disabled (empty base url)', () => {
+  it('javadocsEnabled is true only for a non-blank url', () => {
+    expect(javadocsEnabled(base)).toBe(true)
+    expect(javadocsEnabled('')).toBe(false)
+    expect(javadocsEnabled('   ')).toBe(false)
+    expect(javadocsEnabled(undefined)).toBe(false)
+    expect(javadocsEnabled(null)).toBe(false)
+  })
+
+  it('javadocRoot is null for path and absolute url entries alike', () => {
+    expect(javadocRoot(selenium, '')).toBeNull()
+    expect(javadocRoot(external, '')).toBeNull()
+    expect(javadocRoot(external, '  ')).toBeNull()
+  })
+
+  it('resolveJavadocLink resolves nothing', () => {
+    expect(resolveJavadocLink('jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#key()', projects, '')).toBeNull()
+    expect(resolveJavadocLink('jd:selenium', projects, '')).toBeNull()
+    expect(resolveJavadocLink('jd:ext:a.B', projects, '')).toBeNull()
   })
 })

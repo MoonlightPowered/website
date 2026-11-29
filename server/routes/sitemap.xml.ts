@@ -1,7 +1,7 @@
 import { queryCollection } from '@nuxt/content/server'
-import { escapeXml, siteBaseUrl } from '../utils/site'
+import { escapeXml, javadocsEnabledFor, siteBaseUrl } from '../utils/site'
 
-const MARKETING_ROUTES = ['/', '/downloads', '/docs', '/javadocs', '/contribute']
+const MARKETING_ROUTES = ['/', '/downloads', '/docs', '/contribute']
 
 /** Built per request from the registry and the docs collection, on the runtime site URL. */
 export default defineEventHandler(async (event) => {
@@ -10,6 +10,7 @@ export default defineEventHandler(async (event) => {
   const docs = await queryCollection(event, 'docs').select('path').all()
 
   const paths = new Set<string>(MARKETING_ROUTES)
+  if (javadocsEnabledFor(event)) paths.add('/javadocs')
   for (const project of projects) {
     paths.add(`/software/${project.key}`)
     paths.add(`/downloads/${project.key}`)

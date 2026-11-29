@@ -29,6 +29,8 @@ services:
       # NUXT_SANDRONE_WEBHOOK_SECRET: ""
 
       # Base URL for javadoc links (registry `javadocs[].path` entries and `jd:` links in the docs are appended to it).
+      # Empty (the default): javadocs are off, with no /javadocs page, no javadoc links or buttons, and `jd:` references
+      # in the docs shown as plain text. Set it to turn them all on.
       # NUXT_PUBLIC_JAVADOCS_URL: https://repo.moonlightpowered.com/javadoc/releases
 
       # Community and source links in the header, footer and contribute page.

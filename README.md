@@ -24,10 +24,12 @@ All values are read at runtime (see `.env.example` and `docker-compose.example.y
 | `NUXT_PUBLIC_SANDRONE_URL` | `https://sandrone.moonlightpowered.com` | Build explorer links |
 | `NUXT_SANDRONE_API_BASE` | empty (uses the Sandrone URL) | server-side GraphQL calls |
 | `NUXT_SANDRONE_WEBHOOK_SECRET` | empty | verifies Sandrone webhooks (503 when empty) |
-| `NUXT_PUBLIC_JAVADOCS_URL` | `https://repo.moonlightpowered.com/javadoc/releases` | base for javadoc links |
+| `NUXT_PUBLIC_JAVADOCS_URL` | empty (javadocs off) | base for javadoc links; example `https://repo.moonlightpowered.com/javadoc/releases` |
 | `NUXT_PUBLIC_DISCORD_URL` | `https://discord.biquaternions.me` | header, footer, contribute |
 | `NUXT_PUBLIC_GITHUB_URL` | `https://github.com/MoonlightPowered` | header, footer |
 | `NUXT_PUBLIC_DOCS_EDIT_URL` | `https://github.com/MoonlightPowered/website/edit/master/content` | "Edit this page" |
+
+Javadocs are off until `NUXT_PUBLIC_JAVADOCS_URL` is set: `/javadocs` answers 404, the footer, software pages, docs resources block and sitemap carry no javadoc link, and `jd:` references in the docs render as plain text (the markdown keeps them). Set the variable (for example to `https://repo.moonlightpowered.com/javadoc/releases`) and restart to turn all of it on; no rebuild is needed. The switch is global, so registry `javadocs[].url` entries are hidden too while it is off. Docs prose that only makes sense with the hosted javadocs is wrapped in the `::javadocs-only` block (`:javadocs-only[inline text]` inline), which renders only while javadocs are enabled.
 
 ## Content layout
 

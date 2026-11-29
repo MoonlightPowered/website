@@ -16,6 +16,14 @@ export default defineAppConfig({
         xml: 'i-lucide-file-code'
       }
     },
+    contentNavigation: {
+      slots: {
+        // Nested section labels ("Combat profiles", "Global configuration") are truncated at deeper levels in the
+        // 1440 px sidebar: wrap them instead, and indent each level less (default ms-5).
+        linkTitle: 'whitespace-normal wrap-break-word text-left',
+        listWithChildren: 'ms-3 border-s border-default'
+      }
+    },
     button: {
       slots: {
         base: 'font-semibold transition-all duration-200'

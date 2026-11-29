@@ -77,7 +77,10 @@ export default defineNuxtConfig({
     public: {
       siteUrl: 'https://moonlightpowered.com',
       sandroneUrl: 'https://sandrone.moonlightpowered.com',
-      javadocsUrl: 'https://repo.moonlightpowered.com/javadoc/releases',
+      // NUXT_PUBLIC_JAVADOCS_URL: base for javadoc links. Empty = javadocs are off: no /javadocs page, no javadoc
+      // links, buttons or sitemap entry, and `jd:` references in the docs render as plain text. Set it (for example
+      // https://repo.moonlightpowered.com/javadoc/releases) to turn everything on, no rebuild needed.
+      javadocsUrl: '',
       discordUrl: 'https://discord.biquaternions.me',
       githubUrl: 'https://github.com/MoonlightPowered',
       docsEditUrl: 'https://github.com/MoonlightPowered/website/edit/master/content'
