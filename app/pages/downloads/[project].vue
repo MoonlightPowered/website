@@ -219,7 +219,7 @@ const { enterMotion, scrollMotion } = useMotionPresets()
           v-if="explorerUrl"
           :to="explorerUrl"
           target="_blank"
-          class="text-primary hover:underline"
+          class="text-primary underline underline-offset-2 hover:text-highlighted"
         >build explorer</ULink>.
       </p>
     </UContainer>

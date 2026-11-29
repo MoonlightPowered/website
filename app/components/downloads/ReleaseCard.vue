@@ -27,9 +27,9 @@ const experimental = computed(() => props.build.channel === 'ALPHA' || props.bui
       : 'border-primary/30 bg-primary/5 p-5 shadow-[0_0_40px_-20px_var(--ui-primary)] sm:p-8'"
   >
     <header>
-      <h3 class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary">
+      <h2 class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary">
         {{ title }}
-      </h3>
+      </h2>
       <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
         <span
           class="font-semibold tracking-tight text-highlighted"

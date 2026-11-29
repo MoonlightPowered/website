@@ -19,16 +19,26 @@
   }
 }
 
-/* Light mode only appears on docs pages; cyan-500 is too pale for link text on white. */
+/*
+ * Light mode only appears on docs pages; cyan-500/600 are too pale for link text on white (WCAG AA needs 4.5:1).
+ * Nuxt UI's default "dimmed" text is below 4.5:1 on both backgrounds, so it is one step darker/lighter here.
+ */
 :root {
-  --ui-primary: var(--ui-color-primary-600);
+  --ui-primary: var(--ui-color-primary-700);
+  --ui-text-dimmed: var(--ui-color-neutral-500);
 }
 
 .dark {
   --ui-primary: var(--ui-color-primary-400);
+  --ui-text-dimmed: var(--ui-color-neutral-400);
   --ui-bg: var(--ui-color-neutral-950);
   --ui-bg-muted: var(--ui-color-neutral-900);
   --ui-bg-elevated: var(--ui-color-neutral-900);
   --ui-bg-accented: var(--ui-color-neutral-800);
   --ui-border: var(--ui-color-neutral-900);
+}
+
+/* Long fully qualified names in inline code (docs) must wrap (not in tables, which scroll in their wrapper) instead of widening the page on narrow screens. */
+:not(pre, td, th) > code {
+  overflow-wrap: anywhere;
 }

@@ -45,7 +45,7 @@ const buttons = computed(() => {
         color: 'neutral' as const
       }))
     default:
-      return [{ label: 'Learn more', trailingIcon: 'i-mdi-arrow-right', to: to.value, color: 'neutral' as const }]
+      return [{ label: `View ${props.project.name}`, trailingIcon: 'i-mdi-arrow-right', to: to.value, color: 'neutral' as const }]
   }
 })
 </script>

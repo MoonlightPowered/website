@@ -6,10 +6,8 @@ const { public: { siteUrl } } = useRuntimeConfig()
 
 // Docs navigation (root `/docs`, children = projects) for the docs layout, header and search.
 const { data: navigation } = await useAsyncData('docs-navigation', () => queryCollectionNavigation('docs'))
-// Search sections are only needed once the search opens, so they are loaded on the client.
-const { data: files } = useLazyAsyncData('docs-search', () => queryCollectionSearchSections('docs'), {
-  server: false
-})
+// Search sections are loaded when the search dialog is first opened.
+const files = useDocsSearchFiles()
 // One search group per project.
 const searchNavigation = computed(() => docsProjectNodes(navigation.value))
 
@@ -34,7 +32,13 @@ useHead({
 useSeoMeta({
   titleTemplate: '%s · Moonlight',
   ogSiteName: 'Moonlight',
+  ogType: 'website',
+  // The canonical URL doubles as og:url; pages only set their own title and description.
+  ogUrl: computed(() => `${siteUrl}${route.path}`),
   ogImage: `${siteUrl}/og.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'Moonlight',
   twitterCard: 'summary_large_image'
 })
 </script>

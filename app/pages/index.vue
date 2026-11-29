@@ -12,6 +12,8 @@ const title = page.value?.seo?.title || page.value?.title
 const description = page.value?.seo?.description || page.value?.description
 
 useSeoMeta({
+  // The home title is the site name itself; no "· Moonlight" suffix.
+  titleTemplate: '%s',
   title,
   ogTitle: title,
   description,
@@ -157,14 +159,17 @@ const { enterMotion, scrollMotion, staggerMotion } = useMotionPresets()
           v-bind="scrollMotion(0.1)"
           class="inline-block"
         >
-          <img
+          <NuxtImg
             src="/assets/homepage_screenshot_0.png"
-            width="1920"
-            height="1080"
+            :width="1200"
+            :height="675"
+            densities="1x"
+            format="webp"
+            quality="80"
             alt="Illustration"
             class="w-full rounded-lg"
             loading="lazy"
-          >
+          />
         </Motion>
       </div>
     </UPageSection>
@@ -212,14 +217,17 @@ const { enterMotion, scrollMotion, staggerMotion } = useMotionPresets()
           v-bind="scrollMotion(0.1)"
           class="inline-block"
         >
-          <img
+          <NuxtImg
             src="/assets/moonlight_content_0.png"
-            width="1920"
-            height="1080"
+            :width="1200"
+            :height="675"
+            densities="1x"
+            format="webp"
+            quality="80"
             alt="Illustration"
             class="w-full rounded-lg"
             loading="lazy"
-          >
+          />
         </Motion>
       </div>
     </UPageSection>

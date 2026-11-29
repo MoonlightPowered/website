@@ -20,12 +20,11 @@ All values are read at runtime (see `.env.example`).
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `NUXT_PUBLIC_SITE_URL` | `https://moonlightpowered.com` | canonical URLs, OG tags, sitemap, redirect target |
+| `NUXT_PUBLIC_SITE_URL` | `https://moonlightpowered.com` | canonical URLs, OG tags, sitemap |
 | `NUXT_PUBLIC_SANDRONE_URL` | `https://sandrone.moonlightpowered.com` | Build explorer links |
 | `NUXT_SANDRONE_API_BASE` | empty (uses the Sandrone URL) | server-side GraphQL calls |
 | `NUXT_SANDRONE_WEBHOOK_SECRET` | empty | verifies Sandrone webhooks (503 when empty) |
 | `NUXT_PUBLIC_JAVADOCS_URL` | `https://repo.moonlightpowered.com/javadoc/releases` | base for javadoc links |
-| `NUXT_DOCS_REDIRECT_HOST` | `docs.moonlightpowered.com` | host redirected to `/docs/*`; empty disables |
 | `NUXT_PUBLIC_DISCORD_URL` | `https://discord.biquaternions.me` | header, footer, contribute |
 | `NUXT_PUBLIC_GITHUB_URL` | `https://github.com/MoonlightPowered` | header, footer |
 | `NUXT_PUBLIC_DOCS_EDIT_URL` | `https://github.com/MoonlightPowered/website/edit/master/content` | "Edit this page" |

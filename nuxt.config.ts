@@ -63,8 +63,6 @@ export default defineNuxtConfig({
     sandroneApiBase: '',
     // NUXT_SANDRONE_WEBHOOK_SECRET: verifies Sandrone webhooks. Empty: the endpoint answers 503.
     sandroneWebhookSecret: '',
-    // NUXT_DOCS_REDIRECT_HOST: requests for this host are redirected to /docs/*. Empty disables.
-    docsRedirectHost: 'docs.moonlightpowered.com',
     public: {
       siteUrl: 'https://moonlightpowered.com',
       sandroneUrl: 'https://sandrone.moonlightpowered.com',
