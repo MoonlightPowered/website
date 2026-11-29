@@ -139,15 +139,20 @@ const RELEASE_CACHE_GROUP = 'nitro/functions'
  * expires an `swr` entry, so `validate` enforces `staleMaxAge`: an entry older than maxAge + staleMaxAge is treated
  * as missing and the caller waits for (and sees the failure of) a new request.
  */
-export const getProjectRelease = defineCachedFunction(fetchProjectRelease, {
-  name: RELEASE_CACHE_NAME,
-  group: RELEASE_CACHE_GROUP,
-  getKey: (sandroneKey: string) => sandroneKey,
-  maxAge: MAX_AGE,
-  swr: true,
-  staleMaxAge: STALE_MAX_AGE,
-  validate: entry => entry.value !== undefined && Date.now() - (entry.mtime ?? 0) <= (MAX_AGE + STALE_MAX_AGE) * 1000
-})
+// The first line must not contain a comma: Nitro's export scanner (mlly) would read the option keys that follow as
+// extra exported names and auto-import `validate` from this file into unrelated modules.
+export const getProjectRelease = defineCachedFunction(
+  fetchProjectRelease,
+  {
+    name: RELEASE_CACHE_NAME,
+    group: RELEASE_CACHE_GROUP,
+    getKey: (sandroneKey: string) => sandroneKey,
+    maxAge: MAX_AGE,
+    swr: true,
+    staleMaxAge: STALE_MAX_AGE,
+    validate: entry => entry.value !== undefined && Date.now() - (entry.mtime ?? 0) <= (MAX_AGE + STALE_MAX_AGE) * 1000
+  }
+)
 
 /**
  * Storage key (in `useStorage('cache')`) of a project's cached release. Observed in dev after one call:

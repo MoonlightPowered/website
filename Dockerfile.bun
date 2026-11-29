@@ -1,0 +1,35 @@
+# Experimental: the website on Bun (Nitro preset `bun`, Nuxt Content on bun:sqlite).
+# The Node image (Dockerfile) is the supported one and the one CI publishes; see README.md "Bun".
+#
+#   docker build -f Dockerfile.bun -t moonlight-website:bun .
+
+# Dependencies come from pnpm so they match pnpm-lock.yaml exactly; nothing needs a native build.
+FROM node:24-slim AS deps
+WORKDIR /app
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile --ignore-scripts
+
+# The build itself runs under Bun, so Nuxt Content builds and reads its database with bun:sqlite.
+FROM oven/bun:1 AS build
+WORKDIR /app
+ENV NITRO_PRESET=bun \
+    NUXT_TELEMETRY_DISABLED=1
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN bun --bun ./node_modules/nuxt/bin/nuxt.mjs build
+
+FROM oven/bun:1
+WORKDIR /app
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=3000 \
+    NUXT_TELEMETRY_DISABLED=1
+COPY --from=build /app/.output ./.output
+RUN mkdir -p /app/.data && chown bun:bun /app/.data
+USER bun
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD ["bun", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/api/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+CMD ["bun", ".output/server/index.mjs"]

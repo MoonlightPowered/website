@@ -1,0 +1,49 @@
+# Example deployment of the Moonlight website. Copy to docker-compose.yml and adjust.
+#
+#   docker compose up -d
+#
+# Every NUXT_* variable is read when the container starts; changing one needs a restart, never a rebuild.
+# The values shown in comments are the built-in defaults: uncomment a line only to change it.
+services:
+  website:
+    image: ghcr.io/moonlightpowered/website:latest
+    # or build locally from this repository:
+    # build: .
+    restart: unless-stopped
+    ports:
+      # Publish on localhost only and let the reverse proxy (TLS) forward to it.
+      - "127.0.0.1:3000:3000"
+    environment:
+      # Public URL of this site: canonical URLs, Open Graph tags, sitemap.xml, robots.txt.
+      # NUXT_PUBLIC_SITE_URL: https://moonlightpowered.com
+
+      # Sandrone UI, used for browser-facing "Build explorer" links.
+      # NUXT_PUBLIC_SANDRONE_URL: https://sandrone.moonlightpowered.com
+
+      # Base URL for the server-side GraphQL calls to Sandrone. Empty: NUXT_PUBLIC_SANDRONE_URL is used.
+      # Set it to an internal address when Sandrone runs on the same host or network, e.g. http://sandrone-server:8080
+      # NUXT_SANDRONE_API_BASE: ""
+
+      # Secret of the Sandrone webhook (whsec_...). Empty: POST /api/webhooks/sandrone answers 503 and cached
+      # downloads data simply expires after five minutes.
+      # NUXT_SANDRONE_WEBHOOK_SECRET: ""
+
+      # Base URL for javadoc links (registry `javadocs[].path` entries and `jd:` links in the docs are appended to it).
+      # NUXT_PUBLIC_JAVADOCS_URL: https://repo.moonlightpowered.com/javadoc/releases
+
+      # Community and source links in the header, footer and contribute page.
+      # NUXT_PUBLIC_DISCORD_URL: https://discord.biquaternions.me
+      # NUXT_PUBLIC_GITHUB_URL: https://github.com/MoonlightPowered
+
+      # Base of the "Edit this page" links in the docs (the page's path under content/ is appended).
+      # NUXT_PUBLIC_DOCS_EDIT_URL: https://github.com/MoonlightPowered/website/edit/master/content
+
+      # Listening port inside the container (the health check follows it).
+      # PORT: "3000"
+    # The container writes only to /app/.data (content database and Nitro data storage, recreated at start).
+    # Nothing there needs to survive a restart, so no volume is required.
+    # Optional hardening, verified to work with this image:
+    # read_only: true
+    # tmpfs:
+    #   - /app/.data:uid=1000,gid=1000
+    #   - /tmp

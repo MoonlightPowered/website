@@ -1,0 +1,21 @@
+# Build outputs and dependencies are recreated inside the image.
+node_modules
+.nuxt
+.output
+.nitro
+.cache
+.data
+dist
+
+# Repository and editor metadata
+.git
+.github
+.idea
+.fleet
+.DS_Store
+*.log
+
+# Local secrets never go into the build context.
+.env
+.env.*
+!.env.example

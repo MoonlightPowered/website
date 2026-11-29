@@ -34,6 +34,16 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   content: {
+    /*
+     * Runtime database of the production server, restored from the build's dumps at start. The path resolves against
+     * .output/server/index.mjs, so it lands in .data/ next to .output (/app/.data in the Docker image, the only
+     * writable path there). The default ('./contents.sqlite') would sit inside .output/server, which the image keeps
+     * read-only. node:sqlite does not create directories, so the file sits directly in .data/.
+     */
+    database: {
+      type: 'sqlite',
+      filename: '../../.data/contents.sqlite'
+    },
     build: {
       markdown: {
         toc: {
@@ -42,7 +52,8 @@ export default defineNuxtConfig({
       }
     },
     experimental: {
-      sqliteConnector: 'native'
+      // node:sqlite (built into Node 24, no native module). The Bun build (Dockerfile.bun) uses bun:sqlite instead.
+      sqliteConnector: process.env.NITRO_PRESET === 'bun' ? 'bun' : 'native'
     }
   },
 
