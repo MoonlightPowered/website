@@ -3,13 +3,27 @@ definePageMeta({
   colorMode: 'dark'
 })
 
-const { data: page } = await useAsyncData('software', () => queryCollection('software').first())
-if (!page.value) {
+// Interim: phase 3 replaces this page with the registry-driven /software and /software/[project].
+const { data: project } = await useAsyncData('project:selenium', () => queryCollection('projects').where('key', '=', 'selenium').first())
+if (!project.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-const title = page.value?.seo?.title || page.value?.title
-const description = page.value?.seo?.description || page.value?.description
+const page = computed(() => ({
+  selenium: {
+    headline: project.value!.hero?.headline,
+    title: project.value!.name,
+    description: project.value!.tagline,
+    links: [
+      { label: 'Download', color: 'primary' as const, size: 'xl' as const, icon: 'i-mdi-download', to: `/downloads/${project.value!.key}` },
+      { label: 'Documentation', color: 'neutral' as const, size: 'xl' as const, icon: 'i-mdi-book', variant: 'soft' as const, to: `/docs/${project.value!.key}` }
+    ],
+    items: project.value!.features ?? []
+  }
+}))
+
+const title = 'Software'
+const description = 'Get information about our software.'
 
 useSeoMeta({
   title,

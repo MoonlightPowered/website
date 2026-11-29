@@ -1,37 +1,54 @@
 <script setup lang="ts">
-const links = [
-  { label: 'Docs', to: 'https://ui.nuxt.com', target: '_blank' },
-  { label: 'GitHub', to: 'https://github.com/nuxt/ui', target: '_blank' },
-  { label: 'Twitter', to: 'https://twitter.com/nuxt_js', target: '_blank' },
-  { label: 'Status', to: '#' },
-  { label: 'Privacy', to: '#' }
-]
+const { public: { sandroneUrl, discordUrl, githubUrl } } = useRuntimeConfig()
+const { data: projects } = useProjects()
+
+const columns = computed(() => [
+  {
+    label: 'Software',
+    children: [
+      { label: 'All software', to: '/software' },
+      ...(projects.value ?? [])
+        .toSorted((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name))
+        .map(project => ({ label: project.name, to: `/software/${project.key}` }))
+    ]
+  },
+  {
+    label: 'Resources',
+    children: [
+      { label: 'Docs', to: '/docs' },
+      { label: 'Javadocs', to: '/javadocs' },
+      { label: 'Downloads', to: '/downloads' },
+      { label: 'Build explorer', to: sandroneUrl, target: '_blank' }
+    ]
+  },
+  {
+    label: 'Community',
+    children: [
+      { label: 'Discord', to: discordUrl, target: '_blank' },
+      { label: 'GitHub', to: githubUrl, target: '_blank' },
+      { label: 'Contribute', to: '/contribute' }
+    ]
+  }
+])
 </script>
 
 <template>
   <UFooter
     :ui="{
-      container: 'border-t border-default lg:py-8',
-      right: 'gap-x-0 flex-wrap'
+      top: 'border-t border-default',
+      container: 'border-t border-default lg:py-8'
     }"
   >
-    <template #left>
-      <p class="text-sm text-dimmed">
-        Built with Nuxt UI • © {{ new Date().getFullYear() }}
-      </p>
+    <template #top>
+      <UContainer>
+        <UFooterColumns :columns="columns" />
+      </UContainer>
     </template>
 
-    <template #right>
-      <UButton
-        v-for="link in links"
-        :key="link.label"
-        :label="link.label"
-        :to="link.to"
-        color="neutral"
-        variant="link"
-        class="font-light"
-        size="sm"
-      />
+    <template #left>
+      <p class="text-sm text-dimmed">
+        © {{ new Date().getFullYear() }} Moonlight. Not affiliated with Mojang or Microsoft.
+      </p>
     </template>
   </UFooter>
 </template>

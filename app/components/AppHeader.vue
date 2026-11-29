@@ -2,36 +2,33 @@
 import { motion } from 'motion-v'
 import type { VariantType } from 'motion-v'
 
-const nuxtApp = useNuxtApp()
-const activeSection = ref<string>()
+const { public: { discordUrl, githubUrl } } = useRuntimeConfig()
+const { data: projects } = useProjects()
+const groups = computed(() => groupProjects(projects.value))
 
 const items = computed(() => [
   {
     label: 'Software',
-    to: 'software'
+    to: '/software',
+    slot: 'software',
+    // Used by the mobile menu; the desktop dropdown renders the `software-content` slot.
+    children: [
+      { label: 'All software', to: '/software', icon: 'i-mdi-view-grid' },
+      ...groups.value.flatMap(group => [
+        { label: group.meta.label, type: 'label' as const },
+        ...group.projects.map(project => ({
+          label: project.name,
+          description: project.tagline,
+          to: `/software/${project.key}`,
+          icon: group.meta.icon
+        }))
+      ])
+    ]
   },
-  {
-    label: 'Docs',
-    to: 'https://docs.moonlightpowered.com'
-  },
-  {
-    label: 'Contribute',
-    to: 'contribute'
-  }
+  { label: 'Downloads', to: '/downloads' },
+  { label: 'Docs', to: '/docs' },
+  { label: 'Contribute', to: '/contribute' }
 ])
-
-nuxtApp.hooks.hookOnce('page:loading:end', () => {
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.find(e => e.isIntersecting)
-    if (visible) {
-      activeSection.value = visible.target.id
-    } else if (entries.every(e => !e.isIntersecting)) {
-      activeSection.value = undefined
-    }
-  }, { rootMargin: '-50% 0px -50% 0px' })
-
-  document.querySelectorAll('#features, #metrics').forEach(el => observer.observe(el))
-})
 
 const variants: Record<string, VariantType | ((custom: unknown) => VariantType)> = {
   normal: {
@@ -69,21 +66,62 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
     <UNavigationMenu
       :items="items"
       variant="link"
-    />
+    >
+      <template #software-content>
+        <div class="flex w-80 flex-col gap-4 p-4">
+          <div
+            v-for="group in groups"
+            :key="group.type"
+          >
+            <p class="mb-2 flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary">
+              <UIcon
+                :name="group.meta.icon"
+                class="size-4"
+              />
+              {{ group.meta.label }}
+            </p>
+            <ul class="flex flex-col gap-1">
+              <li
+                v-for="project in group.projects"
+                :key="project.key"
+              >
+                <NuxtLink
+                  :to="`/software/${project.key}`"
+                  class="block rounded-md p-2 hover:bg-elevated"
+                >
+                  <span class="block text-sm font-medium text-highlighted">{{ project.name }}</span>
+                  <span class="block text-xs text-dimmed">{{ project.tagline }}</span>
+                </NuxtLink>
+              </li>
+            </ul>
+          </div>
+          <NuxtLink
+            to="/software"
+            class="text-sm text-primary hover:underline"
+          >
+            All software
+          </NuxtLink>
+        </div>
+      </template>
+    </UNavigationMenu>
 
     <template #right>
       <UButton
         icon="i-mdi-discord"
         color="neutral"
         variant="ghost"
-        to="https://discord.biquaternions.me"
+        aria-label="Discord"
+        :to="discordUrl"
+        target="_blank"
         class="hidden lg:flex"
       />
       <UButton
         icon="i-mdi-github"
         color="neutral"
         variant="ghost"
-        to="https://github.com/MoonlightPowered"
+        aria-label="GitHub"
+        :to="githubUrl"
+        target="_blank"
         class="hidden lg:flex"
       />
     </template>
@@ -149,17 +187,21 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
         orientation="vertical"
       />
 
-      <div class="mt-4 flex flex-col gap-2">
+      <div class="mt-4 flex gap-2">
         <UButton
-          label="Sign in"
+          icon="i-mdi-discord"
+          label="Discord"
           color="neutral"
           variant="soft"
-          block
+          :to="discordUrl"
+          target="_blank"
         />
         <UButton
-          label="Get started"
-          block
-          to="https://ui.nuxt.com"
+          icon="i-mdi-github"
+          label="GitHub"
+          color="neutral"
+          variant="soft"
+          :to="githubUrl"
           target="_blank"
         />
       </div>

@@ -40,21 +40,44 @@ export const collections = {
       })
     })
   }),
-  software: defineCollection({
-    source: 'software.yml',
-    type: 'page',
+  projects: defineCollection({
+    source: 'projects/*.yml',
+    type: 'data',
     schema: z.object({
-      selenium: z.object({
-        headline: z.string().optional(),
+      key: z.string().nonempty(),
+      name: z.string().nonempty(),
+      type: createEnum(['server', 'plugin', 'mod']),
+      platform: z.string().optional(),
+      order: z.number().optional(),
+      status: createEnum(['alpha', 'beta', 'stable', 'eol']),
+      tagline: z.string().nonempty(),
+      description: z.string().nonempty(),
+      logo: z.string().optional(),
+      repository: z.string().optional(),
+      sandrone: z.string().optional(),
+      docs: z.boolean().optional(),
+      javadocs: z.array(z.object({
+        label: z.string().nonempty(),
+        path: z.string().nonempty().optional(),
+        url: z.string().nonempty().optional()
+      }).refine(j => Boolean(j.path || j.url), { message: 'javadocs entries need a path or a url' })).optional(),
+      notice: z.object({
+        color: createEnum(['primary', 'secondary', 'neutral', 'error', 'warning', 'success', 'info']).optional(),
         title: z.string().nonempty(),
-        description: z.string().nonempty(),
-        links: z.array(createLinkSchema()),
-        items: z.array(z.object({
-          icon: z.string().nonempty(),
-          title: z.string().nonempty(),
-          description: z.string().nonempty()
-        }))
-      })
+        description: z.string().nonempty()
+      }).optional(),
+      hero: z.object({
+        headline: z.string().optional()
+      }).optional(),
+      features: z.array(z.object({
+        icon: z.string().nonempty(),
+        title: z.string().nonempty(),
+        description: z.string().nonempty()
+      })).optional(),
+      seo: z.object({
+        title: z.string().optional(),
+        description: z.string().optional()
+      }).optional()
     })
   })
 }

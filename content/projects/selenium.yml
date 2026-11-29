@@ -1,0 +1,44 @@
+key: selenium
+name: Selenium
+type: server
+platform: Paper fork
+order: 1
+status: alpha
+tagline: Modern replacement for legacy PaperSpigot 1.8 servers.
+description: >-
+  Modern replacement for legacy PaperSpigot 1.8 servers.
+logo: /assets/projects/selenium.svg
+repository: MoonlightPowered/Selenium
+sandrone: selenium
+docs: true
+javadocs:
+  - label: Selenium API
+    path: com/moonlightpowered/selenium/selenium-api/latest
+notice:
+  color: warning
+  title: Early development
+  description: Selenium is in its early stages and is not recommended for production use. It does not yet match 1.8 combat behavior 1:1.
+hero:
+  headline: Legacy Combat
+features:
+  - icon: i-mdi-sword
+    title: Combat
+    description: Keep the combat you love with configurable behaviors.
+  - icon: i-mdi-palette
+    title: Components
+    description: Access modern text components, colors and objects to make your server unique.
+  - icon: i-mdi-build
+    title: Exploit Fixes
+    description: Receive exploit fixes and that are only available in modern versions.
+  - icon: i-mdi-shield
+    title: Network Security
+    description: Make use of modern forwarding to secure your backends.
+  - icon: i-mdi-plug
+    title: Plugin Support
+    description: Catch up with the community, get support again for the plugins you use.
+  - icon: i-mdi-attach-file
+    title: Stability
+    description: Built on top of Paper for maximum stability and plugin compatibility.
+seo:
+  title: Selenium
+  description: Modern replacement for legacy PaperSpigot 1.8 servers.
