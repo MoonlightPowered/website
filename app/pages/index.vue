@@ -299,17 +299,6 @@ onMounted(() => {
       </template>
 
       <ProjectGroups mode="software" />
-
-      <div
-        v-if="page.software.links?.length"
-        class="mt-10 flex flex-wrap justify-center gap-4"
-      >
-        <UButton
-          v-for="link in page.software.links"
-          :key="link.label"
-          v-bind="link"
-        />
-      </div>
     </UPageSection>
 
     <!-- CTA -->

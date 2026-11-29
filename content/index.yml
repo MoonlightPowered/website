@@ -29,12 +29,6 @@ software:
   headline: Software
   title: "Built for your community"
   description: Everything we make, in one place.
-  links:
-    - label: All software
-      color: neutral
-      variant: soft
-      trailingIcon: i-mdi-arrow-right
-      to: '/software'
 cta:
   title: "Ready to start?"
   description: All our software is free and open source. No hidden payments.
@@ -42,4 +36,4 @@ cta:
     - label: Get Started
       color: primary
       icon: i-mdi-rocket-launch
-      to: '/software'
+      to: '/downloads'

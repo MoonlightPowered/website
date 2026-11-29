@@ -36,8 +36,7 @@ export const collections = {
       software: z.object({
         headline: z.string().optional(),
         title: z.string().nonempty(),
-        description: z.string().nonempty(),
-        links: z.array(createLinkSchema()).optional()
+        description: z.string().nonempty()
       }),
       cta: z.object({
         title: z.string().nonempty(),

@@ -13,11 +13,11 @@ const groups = computed(() => groupProjects(projects.value))
 const items = computed(() => [
   {
     label: 'Software',
-    to: '/software',
+    // No `to`: a button that only opens the menu.
     slot: 'software',
+    active: route.path.startsWith('/software/'),
     // Used by the mobile menu; the desktop dropdown renders the `software-content` slot.
     children: [
-      { label: 'All software', to: '/software', icon: 'i-mdi-view-grid' },
       ...groups.value.flatMap(group => [
         { label: group.meta.label, type: 'label' as const },
         ...group.projects.map(project => ({
@@ -99,12 +99,6 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
               </li>
             </ul>
           </div>
-          <NuxtLink
-            to="/software"
-            class="text-sm text-primary hover:underline"
-          >
-            All software
-          </NuxtLink>
         </div>
       </template>
     </UNavigationMenu>

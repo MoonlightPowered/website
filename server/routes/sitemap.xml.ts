@@ -1,7 +1,7 @@
 import { queryCollection } from '@nuxt/content/server'
 import { escapeXml, siteBaseUrl } from '../utils/site'
 
-const MARKETING_ROUTES = ['/', '/software', '/downloads', '/docs', '/javadocs', '/contribute']
+const MARKETING_ROUTES = ['/', '/downloads', '/docs', '/javadocs', '/contribute']
 
 /** Built per request from the registry and the docs collection, on the runtime site URL. */
 export default defineEventHandler(async (event) => {

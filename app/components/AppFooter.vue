@@ -6,7 +6,6 @@ const columns = computed(() => [
   {
     label: 'Software',
     children: [
-      { label: 'All software', to: '/software' },
       ...(projects.value ?? [])
         .toSorted((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name))
         .map(project => ({ label: project.name, to: `/software/${project.key}` }))
