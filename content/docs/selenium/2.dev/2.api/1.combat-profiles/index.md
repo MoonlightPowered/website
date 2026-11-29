@@ -32,9 +32,9 @@ A profile groups three sub-profiles and a set of single values. Each row is a me
 |---|---|---|
 | [key()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#key()) | `Key` | Unique key that identifies the profile. |
 | [displayName()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#displayName()) | `Component` | Display name, used for UI elements. |
-| [knockback()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#knockback()) | `KnockbackProfile<?>` | Knockback behavior, see [Knockback](/docs/selenium/dev/api/knockback). |
-| [projectile()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#projectile()) | `ProjectileProfile` | Projectile behavior, see [Projectiles](/docs/selenium/dev/api/projectiles). |
-| [pearl()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#pearl()) | `PearlProfile` | Ender pearl behavior, see [Ender pearls](/docs/selenium/dev/api/pearls). |
+| [knockback()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#knockback()) | `KnockbackProfile<?>` | Knockback behavior, see [Knockback](/docs/selenium/dev/api/combat-profiles/knockback). |
+| [projectile()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#projectile()) | `ProjectileProfile` | Projectile behavior, see [Projectiles](/docs/selenium/dev/api/combat-profiles/projectiles). |
+| [pearl()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#pearl()) | `PearlProfile` | Ender pearl behavior, see [Ender pearls](/docs/selenium/dev/api/combat-profiles/pearls). |
 | [allowsAttributeSwapping()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#allowsAttributeSwapping()) | `boolean` | Whether the owner can swap attributes between items: hitting right after switching items uses the attributes of the previous item (MC-28289). |
 | [hasSaturationBoost()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#hasSaturationBoost()) | `boolean` | Whether the owner regenerates health faster while their hunger bar is full and they have saturation. |
 | [allowsSprintCriticalHits()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#allowsSprintCriticalHits()) | `boolean` | Whether the owner can land critical hits while sprinting. |
@@ -100,12 +100,12 @@ Every property in the [table above](#profile-properties) from `allowsAttributeSw
 
 | Method | Effect |
 |---|---|
-| [knockback(KnockbackFormula, Consumer)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#knockback(com.moonlightpowered.selenium.combat.knockback.KnockbackFormula,java.util.function.Consumer)) | Sets the knockback profile, built around the given formula. The attributes the knockback builder accepts are the ones the formula declares. See [Knockback](/docs/selenium/dev/api/knockback#registering-a-formula). |
+| [knockback(KnockbackFormula, Consumer)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#knockback(com.moonlightpowered.selenium.combat.knockback.KnockbackFormula,java.util.function.Consumer)) | Sets the knockback profile, built around the given formula. The attributes the knockback builder accepts are the ones the formula declares. See [Knockback](/docs/selenium/dev/api/combat-profiles/knockback#registering-a-formula). |
 | [knockback(KnockbackProfile)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#knockback(com.moonlightpowered.selenium.combat.knockback.KnockbackProfile)) | Sets an already built knockback profile. |
-| [projectile(ProjectileType, ProjectileAttributes)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#projectile(com.moonlightpowered.selenium.combat.projectile.ProjectileType,com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes)) | Sets the attributes of a single projectile type. See [Projectiles](/docs/selenium/dev/api/projectiles). |
+| [projectile(ProjectileType, ProjectileAttributes)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#projectile(com.moonlightpowered.selenium.combat.projectile.ProjectileType,com.moonlightpowered.selenium.combat.projectile.ProjectileAttributes)) | Sets the attributes of a single projectile type. See [Projectiles](/docs/selenium/dev/api/combat-profiles/projectiles). |
 | [inheritShooterVelocity(boolean)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#inheritShooterVelocity(boolean)) | Sets whether projectiles add the shooter's velocity to their own. |
 | [projectile(ProjectileProfile)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#projectile(com.moonlightpowered.selenium.combat.projectile.ProjectileProfile)) | Sets an already built projectile profile. |
-| [pearl(Consumer)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#pearl(java.util.function.Consumer)) | Configures the pearl profile, starting from the current values. See [Ender pearls](/docs/selenium/dev/api/pearls). |
+| [pearl(Consumer)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#pearl(java.util.function.Consumer)) | Configures the pearl profile, starting from the current values. See [Ender pearls](/docs/selenium/dev/api/combat-profiles/pearls). |
 | [pearl(PearlProfile)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#pearl(com.moonlightpowered.selenium.combat.pearl.PearlProfile)) | Sets an already built pearl profile. |
 
 [build()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#build()) returns a new immutable profile. Builders are obtained from the [CombatProfiles](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfiles) registrar.

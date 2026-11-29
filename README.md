@@ -119,7 +119,7 @@ Without it, downloads data is cached for five minutes and then refreshed in the 
 
 ### Bun (experimental)
 
-`Dockerfile.bun` builds the same site for Bun (`oven/bun:1`, Nitro preset `bun`, Nuxt Content on `bun:sqlite`): dependencies come from pnpm so they match the lockfile, the build and the server run under Bun. Trial on 2026-11-29 with Bun 1.4.5: the image builds (about 447 MB), and `/`, `/docs/selenium/dev/api/knockback`, docs search, `/api/downloads/selenium` (against the dev mock) and the webhook signature check (202 signed, 401 bad signature) all pass, as do image optimisation and running as the non-root `bun` user. It is not the default: Node stays the supported runtime and the only image CI publishes.
+`Dockerfile.bun` builds the same site for Bun (`oven/bun:1`, Nitro preset `bun`, Nuxt Content on `bun:sqlite`): dependencies come from pnpm so they match the lockfile, the build and the server run under Bun. Trial on 2026-11-29 with Bun 1.4.5: the image builds (about 447 MB), and `/`, `/docs/selenium/dev/api/combat-profiles/knockback`, docs search, `/api/downloads/selenium` (against the dev mock) and the webhook signature check (202 signed, 401 bad signature) all pass, as do image optimisation and running as the non-root `bun` user. It is not the default: Node stays the supported runtime and the only image CI publishes.
 
 ```bash
 docker build -f Dockerfile.bun -t moonlight-website:bun .

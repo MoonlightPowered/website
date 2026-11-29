@@ -4,6 +4,7 @@ import {
   docsProjectNodes,
   filterProjectSurround,
   isInDocsProject,
+  labelSectionIndexes,
   projectNavigation,
   withExactLinks
 } from '../../app/utils/docs'
@@ -70,7 +71,7 @@ describe('docs paths', () => {
 })
 
 describe('filterProjectSurround', () => {
-  const last = { path: '/docs/selenium/dev/api/pearls', title: 'Pearls' }
+  const last = { path: '/docs/selenium/dev/api/combat-profiles/pearls', title: 'Ender pearls' }
   const other = { path: '/docs/selenium-extra', title: 'Home' }
 
   it('drops neighbours from other projects and keeps positions', () => {
@@ -91,5 +92,27 @@ describe('withExactLinks', () => {
     expect(result[0]).toMatchObject({ path: '/docs/a', exact: true })
     expect(result[0]!.children![0]).toMatchObject({ path: '/docs/a/b', exact: true })
     expect(tree[0]).not.toHaveProperty('exact')
+  })
+})
+
+describe('labelSectionIndexes', () => {
+  const tree = [{
+    title: 'Combat profiles',
+    path: '/docs/a/combat-profiles',
+    children: [
+      { title: 'Combat profiles', path: '/docs/a/combat-profiles' },
+      { title: 'Knockback', path: '/docs/a/combat-profiles/knockback' }
+    ]
+  }, {
+    title: 'Plain',
+    path: '/docs/a/plain',
+    children: [{ title: 'Page', path: '/docs/a/plain/page' }]
+  }]
+
+  it('relabels a section page that shares the path of its group, and nothing else', () => {
+    const result = labelSectionIndexes(tree)
+    expect(result[0]!.children!.map(c => c.title)).toEqual(['Overview', 'Knockback'])
+    expect(result[1]!.children![0]!.title).toBe('Page')
+    expect(tree[0]!.children[0]!.title).toBe('Combat profiles')
   })
 })

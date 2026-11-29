@@ -72,3 +72,21 @@ export function withExactLinks(items: readonly ContentNavigationItem[]): Content
     ...(item.children ? { children: withExactLinks(item.children) } : {})
   }))
 }
+
+/** Sidebar label of a section's own page. */
+export const SECTION_INDEX_TITLE = 'Overview'
+
+/**
+ * A folder with an `index.md` becomes a group node whose first child is that page, with the same path. `UContentNavigation`
+ * renders a group as a toggle without a link, so the page stays reachable only through that child; it is labelled
+ * "Overview" so the section name is not listed twice in a row.
+ */
+export function labelSectionIndexes(items: readonly ContentNavigationItem[]): ContentNavigationItem[] {
+  return items.map((item) => {
+    if (!item.children) return item
+    const children = labelSectionIndexes(item.children).map((child, i) =>
+      i === 0 && child.path === item.path && !child.children ? { ...child, title: SECTION_INDEX_TITLE } : child
+    )
+    return { ...item, children }
+  })
+}
