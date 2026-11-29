@@ -94,9 +94,14 @@ const buttons = computed(() => {
         {{ project.platform }}
       </p>
       {{ project.tagline }}
+      <!-- in the body, so it sits above the footer buttons (UPageCard renders its default slot after them) -->
+      <div
+        v-if="$slots.default"
+        class="mt-3"
+      >
+        <slot :project="project" />
+      </div>
     </template>
-
-    <slot :project="project" />
 
     <template
       v-if="buttons.length || $slots.actions"

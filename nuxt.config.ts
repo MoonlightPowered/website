@@ -9,6 +9,13 @@ export default defineNuxtConfig({
     'motion-v/nuxt'
   ],
 
+  // The Sandrone mock (server/routes/__mock) is for local development only and never part of a production build.
+  $production: {
+    nitro: {
+      ignore: ['routes/__mock/**']
+    }
+  },
+
   devtools: {
     enabled: true
   },
