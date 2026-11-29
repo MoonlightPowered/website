@@ -46,3 +46,8 @@ export function groupProjects(projects: readonly Project[] | null | undefined): 
     }))
     .filter(group => group.projects.length > 0)
 }
+
+/** All projects in one flat list: the order `groupProjects` gives when flattened (type, then `order`, then name). */
+export function flattenProjects(projects: readonly Project[] | null | undefined): Project[] {
+  return groupProjects(projects).flatMap(group => group.projects)
+}

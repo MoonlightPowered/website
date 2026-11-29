@@ -27,13 +27,5 @@ infrastructure:
   description: Secure your servers with modern forwarding or make use of modern object components.
 software:
   headline: Software
-  title: "Built for your community"
-  description: Everything we make, in one place.
-cta:
   title: "Ready to start?"
   description: All our software is free and open source. No hidden payments.
-  links:
-    - label: Get Started
-      color: primary
-      icon: i-mdi-rocket-launch
-      to: '/downloads'

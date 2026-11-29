@@ -33,6 +33,9 @@ const heroTitle = computed(() => {
 
 const { enterMotion, scrollMotion, staggerMotion } = useMotionPresets()
 
+const { data: projectData } = await useProjects()
+const projects = computed(() => flattenProjects(projectData.value))
+
 /*
  * The hero shader pulls in the `shaders` library (about 2.5 MB of JS). It is imported dynamically so it is
  * its own chunk (not part of this page's chunk, which every NuxtLink to "/" prefetches), and only once the
@@ -263,11 +266,19 @@ onMounted(() => {
       </div>
     </UPageSection>
 
-    <!-- Software -->
+    <!-- Software: also the closing section of the page -->
     <UPageSection
       id="software"
-      :ui="sectionUiWith({ root: 'scroll-mt-(--ui-header-height)' })"
+      :ui="sectionUiWith({
+        root: 'py-24 sm:py-32 scroll-mt-(--ui-header-height)',
+        title: 'lg:text-5xl tracking-tighter',
+        description: 'max-w-sm mx-auto leading-relaxed text-dimmed'
+      })"
     >
+      <template #top>
+        <GradientGlow class="bottom-0 w-2/3 h-1/2" />
+      </template>
+
       <template #headline>
         <Motion
           as="span"
@@ -298,56 +309,12 @@ onMounted(() => {
         </Motion>
       </template>
 
-      <ProjectGroups mode="software" />
+      <Motion
+        v-bind="staggerMotion(0)"
+        class="min-w-0"
+      >
+        <ProjectCarousel :projects="projects" />
+      </Motion>
     </UPageSection>
-
-    <!-- CTA -->
-    <UPageCTA
-      variant="naked"
-      :ui="{
-        root: 'py-24 sm:py-32',
-        container: 'max-w-3xl text-center',
-        title: 'lg:text-5xl tracking-tighter whitespace-pre-line',
-        description: 'mx-auto max-w-sm leading-relaxed text-dimmed'
-      }"
-    >
-      <template #top>
-        <GradientGlow class="bottom-0 w-2/3 h-1/2" />
-      </template>
-
-      <template #title>
-        <Motion
-          as="span"
-          v-bind="scrollMotion()"
-          class="inline-block"
-        >
-          {{ page.cta.title }}
-        </Motion>
-      </template>
-
-      <template #description>
-        <Motion
-          as="span"
-          v-bind="scrollMotion(0.1)"
-          class="inline-block"
-        >
-          {{ page.cta.description }}
-        </Motion>
-      </template>
-
-      <template #links>
-        <Motion
-          class="flex flex-col items-center justify-center gap-6"
-          v-bind="scrollMotion(0.2)"
-        >
-          <UButton
-            v-for="link in page.cta.links"
-            :key="link.label"
-            v-bind="link"
-            size="xl"
-          />
-        </Motion>
-      </template>
-    </UPageCTA>
   </div>
 </template>

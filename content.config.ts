@@ -37,11 +37,6 @@ export const collections = {
         headline: z.string().optional(),
         title: z.string().nonempty(),
         description: z.string().nonempty()
-      }),
-      cta: z.object({
-        title: z.string().nonempty(),
-        description: z.string().nonempty(),
-        links: z.array(createLinkSchema())
       })
     })
   }),
