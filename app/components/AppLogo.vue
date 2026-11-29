@@ -5,7 +5,7 @@
       alt="moonlight_logo"
       class="w-12 h-12"
     >
-    <span class="font-bold text-xl text-dimmed">
+    <span class="font-bold text-xl text-muted dark:text-dimmed">
       Moonlight
     </span>
   </div>

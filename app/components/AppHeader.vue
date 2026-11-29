@@ -4,6 +4,10 @@ import type { VariantType } from 'motion-v'
 
 const { public: { discordUrl, githubUrl } } = useRuntimeConfig()
 const { data: projects } = useProjects()
+const route = useRoute()
+const isDocs = computed(() => route.path === '/docs' || route.path.startsWith('/docs/'))
+const docsProject = computed(() => isDocs.value ? docsProjectKey(route.path) : null)
+const docsNavigation = useDocsNavigation(docsProject)
 const groups = computed(() => groupProjects(projects.value))
 
 const items = computed(() => [
@@ -106,6 +110,17 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
     </UNavigationMenu>
 
     <template #right>
+      <UContentSearchButton
+        :collapsed="true"
+        class="lg:hidden"
+      />
+      <UContentSearchButton
+        :collapsed="false"
+        class="hidden lg:flex"
+      />
+
+      <UColorModeButton v-if="isDocs" />
+
       <UButton
         icon="i-mdi-discord"
         color="neutral"
@@ -182,6 +197,18 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
     </template>
 
     <template #body>
+      <!-- On a project's docs pages: switcher and that project's sidebar (the aside is hidden below lg). -->
+      <div
+        v-if="docsProject"
+        class="mb-6 flex flex-col gap-4 border-b border-default pb-6"
+      >
+        <DocsProjectSwitcher />
+        <UContentNavigation
+          highlight
+          :navigation="docsNavigation"
+        />
+      </div>
+
       <UNavigationMenu
         :items="items"
         orientation="vertical"

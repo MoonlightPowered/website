@@ -46,7 +46,7 @@ const columns = computed(() => [
     </template>
 
     <template #left>
-      <p class="text-sm text-dimmed">
+      <p class="text-sm text-muted dark:text-dimmed">
         © {{ new Date().getFullYear() }} Moonlight. Not affiliated with Mojang or Microsoft.
       </p>
     </template>

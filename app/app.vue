@@ -4,6 +4,17 @@ const colorMode = useColorMode()
 const route = useRoute()
 const { public: { siteUrl } } = useRuntimeConfig()
 
+// Docs navigation (root `/docs`, children = projects) for the docs layout, header and search.
+const { data: navigation } = await useAsyncData('docs-navigation', () => queryCollectionNavigation('docs'))
+// Search sections are only needed once the search opens, so they are loaded on the client.
+const { data: files } = useLazyAsyncData('docs-search', () => queryCollectionSearchSections('docs'), {
+  server: false
+})
+// One search group per project.
+const searchNavigation = computed(() => docsProjectNodes(navigation.value))
+
+provide('docs-navigation', navigation)
+
 const color = computed(() => colorMode.value === 'dark' ? '#09090b' : 'white')
 
 useHead({
@@ -39,5 +50,12 @@ useSeoMeta({
     </UMain>
 
     <AppFooter />
+
+    <ClientOnly>
+      <LazyUContentSearch
+        :files="files"
+        :navigation="searchNavigation"
+      />
+    </ClientOnly>
   </UApp>
 </template>

@@ -59,6 +59,18 @@ export const collections = {
       }))
     })
   }),
+  docs: defineCollection({
+    source: 'docs/**',
+    type: 'page',
+    schema: z.object({
+      // Minecraft version the page applies from, e.g. '26.3'.
+      since: z.string().optional(),
+      // The page is a stub (it also contains a `::placeholder` block).
+      placeholder: z.boolean().optional(),
+      // Buttons in the page header, as in the nuxt-docs template.
+      links: z.array(createLinkSchema()).optional()
+    })
+  }),
   projects: defineCollection({
     source: 'projects/*.yml',
     type: 'data',
