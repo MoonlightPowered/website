@@ -1,0 +1,41 @@
+title: You can contribute
+description: Our projects are built by the community and are free and open source. There are many ways to help, even without programming knowledge.
+seo:
+  title: Contribute
+  description: Find out how you can help with Moonlight's software, documentation and community.
+sections:
+  - id: code
+    icon: i-mdi-code-braces
+    title: Code
+    description: Bug fixes, features and reviews are always welcome. Every project lives on GitHub, so open an issue to discuss an idea or send a pull request.
+    links:
+      - label: GitHub organization
+        icon: i-mdi-github
+        color: primary
+        to: '{githubUrl}'
+        target: _blank
+  - id: documentation
+    icon: i-mdi-book-open-variant
+    title: Documentation
+    description: Documentation is written in Markdown inside the website repository. Report missing information or add guides yourself, every page has an edit link.
+    links:
+      - label: Website repository
+        icon: i-mdi-github
+        color: primary
+        to: '{docsRepoUrl}'
+        target: _blank
+      - label: Read the docs
+        icon: i-mdi-book
+        color: neutral
+        variant: soft
+        to: '/docs'
+  - id: support
+    icon: i-mdi-chat
+    title: Support
+    description: More users mean more questions. Everyone is welcome to answer questions or help others, and to ask their own, on our Discord server.
+    links:
+      - label: Join the Discord
+        icon: i-mdi-chat
+        color: primary
+        to: '{discordUrl}'
+        target: _blank

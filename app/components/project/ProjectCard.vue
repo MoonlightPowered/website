@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<{
   mode: 'software'
 })
 
-const { public: { javadocsUrl } } = useRuntimeConfig()
+const { root: javadocEntryRoot } = useJavadocUrl()
 
 const to = computed(() => {
   switch (props.mode) {
@@ -25,7 +25,7 @@ const to = computed(() => {
 
 const javadocLinks = computed(() => (props.project.javadocs ?? []).map(entry => ({
   label: entry.label,
-  to: resolveJavadocUrl(entry, javadocsUrl)
+  to: javadocEntryRoot(props.project, entry) ?? ''
 })))
 
 const buttons = computed(() => {

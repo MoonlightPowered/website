@@ -46,9 +46,3 @@ export function groupProjects(projects: readonly Project[] | null | undefined): 
     }))
     .filter(group => group.projects.length > 0)
 }
-
-/** Resolves a javadocs entry to an absolute URL: `url` wins, otherwise `path` is appended to the base. */
-export function resolveJavadocUrl(entry: ProjectJavadoc, baseUrl: string): string {
-  if (entry.url) return entry.url
-  return `${baseUrl.replace(/\/+$/, '')}/${(entry.path ?? '').replace(/^\/+/, '')}`
-}

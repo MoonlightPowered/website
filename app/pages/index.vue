@@ -224,6 +224,55 @@ const { enterMotion, scrollMotion, staggerMotion } = useMotionPresets()
       </div>
     </UPageSection>
 
+    <!-- Software -->
+    <UPageSection
+      id="software"
+      :ui="sectionUiWith({ root: 'scroll-mt-(--ui-header-height)' })"
+    >
+      <template #headline>
+        <Motion
+          as="span"
+          v-bind="scrollMotion()"
+          class="inline-block"
+        >
+          {{ page.software.headline }}
+        </Motion>
+      </template>
+
+      <template #title>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.1)"
+          class="inline-block"
+        >
+          {{ page.software.title }}
+        </Motion>
+      </template>
+
+      <template #description>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.2)"
+          class="inline-block"
+        >
+          {{ page.software.description }}
+        </Motion>
+      </template>
+
+      <ProjectGroups mode="software" />
+
+      <div
+        v-if="page.software.links?.length"
+        class="mt-10 flex flex-wrap justify-center gap-4"
+      >
+        <UButton
+          v-for="link in page.software.links"
+          :key="link.label"
+          v-bind="link"
+        />
+      </div>
+    </UPageSection>
+
     <!-- CTA -->
     <UPageCTA
       variant="naked"

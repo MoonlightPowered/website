@@ -33,11 +33,30 @@ export const collections = {
         title: z.string().nonempty(),
         description: z.string().nonempty()
       }),
+      software: z.object({
+        headline: z.string().optional(),
+        title: z.string().nonempty(),
+        description: z.string().nonempty(),
+        links: z.array(createLinkSchema()).optional()
+      }),
       cta: z.object({
         title: z.string().nonempty(),
         description: z.string().nonempty(),
         links: z.array(createLinkSchema())
       })
+    })
+  }),
+  contribute: defineCollection({
+    source: 'contribute.yml',
+    type: 'page',
+    schema: z.object({
+      sections: z.array(z.object({
+        id: z.string().nonempty(),
+        icon: z.string().optional().editor({ input: 'icon' }),
+        title: z.string().nonempty(),
+        description: z.string().nonempty(),
+        links: z.array(createLinkSchema())
+      }))
     })
   }),
   projects: defineCollection({
