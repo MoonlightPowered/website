@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const colorMode = useColorMode()
 
+const route = useRoute()
+const { public: { siteUrl } } = useRuntimeConfig()
+
 const color = computed(() => colorMode.value === 'dark' ? '#09090b' : 'white')
 
 useHead({
@@ -9,7 +12,8 @@ useHead({
     { key: 'theme-color', name: 'theme-color', content: color }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    { rel: 'icon', href: '/favicon.ico' },
+    { rel: 'canonical', href: computed(() => `${siteUrl}${route.path}`) }
   ],
   htmlAttrs: {
     lang: 'en'
@@ -17,7 +21,9 @@ useHead({
 })
 
 useSeoMeta({
-  ogImage: 'https://ui.nuxt.com/assets/templates/nuxt/landing-light.png',
+  titleTemplate: '%s · Moonlight',
+  ogSiteName: 'Moonlight',
+  ogImage: `${siteUrl}/og.png`,
   twitterCard: 'summary_large_image'
 })
 </script>
@@ -27,7 +33,9 @@ useSeoMeta({
     <AppHeader />
 
     <UMain>
-      <NuxtPage />
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
     </UMain>
 
     <AppFooter />

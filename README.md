@@ -1,64 +1,46 @@
-# Nuxt Starter Template
+# Moonlight website
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+The website for [Moonlight](https://moonlightpowered.com): marketing pages, downloads, documentation and javadoc links for every Moonlight project. Built with Nuxt 4, Nuxt UI 4 and Nuxt Content 3.
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
-
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
-
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png" width="830" height="466">
-  </picture>
-</a>
-
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
-
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t ui
-```
-
-## Deploy your own
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
-
-## Setup
-
-Make sure to install the dependencies:
+## Commands
 
 ```bash
-pnpm install
+pnpm install     # install dependencies
+pnpm dev         # dev server on http://localhost:3000
+pnpm lint        # eslint
+pnpm typecheck   # nuxt typecheck
+pnpm test        # vitest
+pnpm build       # production build (.output)
+pnpm preview     # preview the production build
 ```
 
-## Development Server
+## Environment variables
 
-Start the development server on `http://localhost:3000`:
+All values are read at runtime (see `.env.example`).
 
-```bash
-pnpm dev
-```
+| Variable | Default | Purpose |
+|---|---|---|
+| `NUXT_PUBLIC_SITE_URL` | `https://moonlightpowered.com` | canonical URLs, OG tags, sitemap, redirect target |
+| `NUXT_PUBLIC_SANDRONE_URL` | `https://sandrone.moonlightpowered.com` | Build explorer links |
+| `NUXT_SANDRONE_API_BASE` | empty (uses the Sandrone URL) | server-side GraphQL calls |
+| `NUXT_SANDRONE_WEBHOOK_SECRET` | empty | verifies Sandrone webhooks (503 when empty) |
+| `NUXT_PUBLIC_JAVADOCS_URL` | `https://repo.moonlightpowered.com/javadoc/releases` | base for javadoc links |
+| `NUXT_DOCS_REDIRECT_HOST` | `docs.moonlightpowered.com` | host redirected to `/docs/*`; empty disables |
+| `NUXT_PUBLIC_DISCORD_URL` | `https://discord.biquaternions.me` | header, footer, contribute |
+| `NUXT_PUBLIC_GITHUB_URL` | `https://github.com/MoonlightPowered` | header, footer |
+| `NUXT_PUBLIC_DOCS_EDIT_URL` | `https://github.com/MoonlightPowered/website/edit/master/content` | "Edit this page" |
 
-## Production
+## Content layout
 
-Build the application for production:
+- `content/index.yml`: landing page copy.
+- `content/projects/<key>.yml`: one file per project (project registry, planned).
+- `content/docs/<project>/`: documentation, numeric filename prefixes set the order and are stripped from URLs (planned).
+- `public/assets/`: static images.
 
-```bash
-pnpm build
-```
+## Adding a project
 
-Locally preview production build:
+Add `content/projects/<key>.yml`, a logo under `public/assets/projects/`, and, if it has documentation, `content/docs/<key>/`. No code changes are needed once the registry exists.
 
-```bash
-pnpm preview
-```
+## Adding a docs page
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
-## Renovate integration
-
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+Add a markdown file under `content/docs/<project>/` with `title` and `description` frontmatter (and `since` for the Minecraft version it applies from). Prefix file and folder names with numbers to order them, and use `.navigation.yml` for section titles and icons.

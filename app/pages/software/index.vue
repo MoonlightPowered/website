@@ -18,31 +18,7 @@ useSeoMeta({
   ogDescription: description
 })
 
-function enterMotion(delay: number = 0) {
-  return {
-    initial: { opacity: 0, y: 16 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, delay }
-  }
-}
-
-function scrollMotion(delay: number = 0) {
-  return {
-    initial: { opacity: 0, y: 16 },
-    whileInView: { opacity: 1, y: 0 },
-    inViewOptions: { once: true, amount: 1 },
-    transition: { duration: 0.6, delay }
-  }
-}
-
-function staggerMotion(index: number = 0) {
-  return {
-    initial: { opacity: 0 },
-    whileInView: { opacity: 1 },
-    inViewOptions: { once: true, amount: 1 },
-    transition: { duration: 0.6, delay: index * 0.08 }
-  }
-}
+const { enterMotion, scrollMotion, staggerMotion } = useMotionPresets()
 </script>
 
 <template>
@@ -50,13 +26,7 @@ function staggerMotion(index: number = 0) {
     <!-- Selenium -->
     <UPageSection
       id="selenium"
-      :ui="{
-        root: 'scroll-mt-(--ui-header-height)',
-        container: 'max-w-5xl',
-        headline: 'font-mono font-medium text-xs text-primary uppercase tracking-[0.12em] text-center',
-        title: 'max-w-lg mx-auto',
-        description: 'max-w-lg mx-auto text-dimmed'
-      }"
+      :ui="sectionUiWith({ root: 'scroll-mt-(--ui-header-height)', description: 'max-w-lg mx-auto text-dimmed' })"
     >
       <template #headline>
         <Motion
@@ -126,7 +96,3 @@ function staggerMotion(index: number = 0) {
     </UPageSection>
   </div>
 </template>
-
-<style scoped>
-
-</style>

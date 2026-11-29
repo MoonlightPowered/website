@@ -1,9 +1,6 @@
-<script lang="ts">
-</script>
-
 <template>
+  <UPageSection
+    title="Contribute"
+    description="Coming soon."
+  />
 </template>
-
-<style scoped>
-
-</style>

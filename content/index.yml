@@ -9,65 +9,14 @@ hero:
     - label: Downloads
       color: primary
       size: xl
-      icon: mdi:download
-      to: 'downloads'
+      icon: i-mdi-download
+      to: '/downloads'
     - label: Documentation
       color: neutral
       size: xl
-      icon: mdi:book
+      icon: i-mdi-book
       variant: soft
-      to: 'https://docs.moonlightpowered.com'
-terminal:
-  lines:
-    - segments:
-        - text: "$ "
-          style: prompt
-        - text: "npx telemetry"
-          style: cmd
-        - text: " init"
-          style: flag
-    - segments:
-        - text: "→ Scanning service topology..."
-          style: dim
-    - segments:
-        - text: "→ Found "
-          style: dim
-        - text: "23 services"
-          style: cmd
-        - text: ", "
-          style: dim
-        - text: "847 endpoints"
-          style: cmd
-        - text: ", "
-          style: dim
-        - text: "12 databases"
-          style: cmd
-    - segments:
-        - text: "→ Deploying collector agents "
-          style: dim
-        - text: "✓"
-          style: success
-    - segments:
-        - text: "→ Baseline established in "
-          style: dim
-        - text: "340ms"
-          style: metric-good
-    - segments:
-        - text: " "
-          style: dim
-    - segments:
-        - text: "✓ Live at "
-          style: success
-        - text: "https://app.example.com/acme-corp"
-          style: url
-logos:
-  title: Trusted by engineering teams at
-  items:
-    - i-simple-icons-vercel
-    - i-simple-icons-github
-    - i-simple-icons-linear
-    - i-simple-icons-supabase
-    - i-simple-icons-stripe
+      to: '/docs'
 feeling:
   headline: Legacy Combat
   title: "Same feeling on legacy clients"
@@ -76,28 +25,11 @@ infrastructure:
   headline: Modern Infrastructure
   title: "No more outdated software"
   description: Secure your servers with modern forwarding or make use of modern object components.
-metrics:
-  headline: By the numbers
-  title: "Built for scale you haven't hit yet."
-  description: Process billions of events per day across thousands of production environments with an architecture designed for the workloads of 2030.
-  items:
-    - value: "99.99%"
-      label: Uptime SLA
-      class: "text-success"
-    - value: "<50ms"
-      label: P99 query
-      class: "text-primary"
-    - value: "14B+"
-      label: Events / day
-      class: "text-info"
-    - value: "4 min"
-      label: Early warning
-      class: "text-warning"
 cta:
   title: "Ready to start?"
   description: All our software is free and open source. No hidden payments.
   links:
     - label: Get Started
       color: primary
-      icon: mdi:rocket-launch
-      to: 'software'
+      icon: i-mdi-rocket-launch
+      to: '/software'

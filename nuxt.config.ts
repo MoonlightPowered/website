@@ -16,6 +16,13 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   content: {
+    build: {
+      markdown: {
+        toc: {
+          searchDepth: 1
+        }
+      }
+    },
     experimental: {
       sqliteConnector: 'native'
     }
@@ -27,8 +34,34 @@ export default defineNuxtConfig({
     }
   },
 
+  /*
+   * Every value can be overridden at runtime with the matching NUXT_* environment variable
+   * (see .env.example and README.md). Nothing here is baked into the build.
+   */
+  runtimeConfig: {
+    // NUXT_SANDRONE_API_BASE: server-side GraphQL base URL. Empty: falls back to public.sandroneUrl.
+    sandroneApiBase: '',
+    // NUXT_SANDRONE_WEBHOOK_SECRET: verifies Sandrone webhooks. Empty: the endpoint answers 503.
+    sandroneWebhookSecret: '',
+    // NUXT_DOCS_REDIRECT_HOST: requests for this host are redirected to /docs/*. Empty disables.
+    docsRedirectHost: 'docs.moonlightpowered.com',
+    public: {
+      siteUrl: 'https://moonlightpowered.com',
+      sandroneUrl: 'https://sandrone.moonlightpowered.com',
+      javadocsUrl: 'https://repo.moonlightpowered.com/javadoc/releases',
+      discordUrl: 'https://discord.biquaternions.me',
+      githubUrl: 'https://github.com/MoonlightPowered',
+      docsEditUrl: 'https://github.com/MoonlightPowered/website/edit/master/content'
+    }
+  },
+
+  // Server-side rendering with response caching, no prerendering: URLs stay runtime settings.
   routeRules: {
-    '/': { prerender: true }
+    '/': { swr: 3600 },
+    '/software/**': { swr: 3600 },
+    '/docs/**': { swr: 3600 },
+    '/javadocs': { swr: 3600 },
+    '/contribute': { swr: 3600 }
   },
 
   compatibilityDate: '2026-06-30',

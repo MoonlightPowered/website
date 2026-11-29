@@ -23,18 +23,6 @@ export const collections = {
         headline: z.string().optional(),
         links: z.array(createLinkSchema())
       }),
-      terminal: z.object({
-        lines: z.array(z.object({
-          segments: z.array(z.object({
-            text: z.string(),
-            style: z.string()
-          }))
-        }))
-      }),
-      logos: z.object({
-        title: z.string().nonempty(),
-        items: z.array(z.string())
-      }),
       feeling: z.object({
         headline: z.string().optional(),
         title: z.string().nonempty(),
@@ -44,16 +32,6 @@ export const collections = {
         headline: z.string().optional(),
         title: z.string().nonempty(),
         description: z.string().nonempty()
-      }),
-      metrics: z.object({
-        headline: z.string().optional(),
-        title: z.string().nonempty(),
-        description: z.string().nonempty(),
-        items: z.array(z.object({
-          value: z.string().nonempty(),
-          label: z.string().nonempty(),
-          class: z.string().nonempty()
-        }))
       }),
       cta: z.object({
         title: z.string().nonempty(),

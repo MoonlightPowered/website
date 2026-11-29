@@ -73,14 +73,14 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
 
     <template #right>
       <UButton
-        icon="mdi:discord"
+        icon="i-mdi-discord"
         color="neutral"
         variant="ghost"
         to="https://discord.biquaternions.me"
         class="hidden lg:flex"
       />
       <UButton
-        icon="mdi:github"
+        icon="i-mdi-github"
         color="neutral"
         variant="ghost"
         to="https://github.com/MoonlightPowered"

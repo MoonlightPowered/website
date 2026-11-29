@@ -12,30 +12,30 @@ selenium:
     - label: Download
       color: primary
       size: xl
-      icon: mdi:download
+      icon: i-mdi-download
       to: '/downloads/selenium'
     - label: Documentation
       color: neutral
       size: xl
-      icon: mdi:book
+      icon: i-mdi-book
       variant: soft
       to: 'https://docs.moonlightpowered.com/selenium'
   items:
     - title: Combat
       description: Keep the combat you love with configurable behaviors.
-      icon: mdi:sword
+      icon: i-mdi-sword
     - title: Components
       description: Access modern text components, colors and objects to make your server unique.
-      icon: mdi:palette
+      icon: i-mdi-palette
     - title: Exploit Fixes
       description: Receive exploit fixes and that are only available in modern versions.
-      icon: mdi:build
+      icon: i-mdi-build
     - title: Network Security
       description: Make use of modern forwarding to secure your backends.
-      icon: mdi:shield
+      icon: i-mdi-shield
     - title: Plugin Support
       description: Catch up with the community, get support again for the plugins you use.
-      icon: mdi:plug
+      icon: i-mdi-plug
     - title: Stability
       description: Built on top of Paper for maximum stability and plugin compatibility.
-      icon: mdi:attach-file
+      icon: i-mdi-attach-file
