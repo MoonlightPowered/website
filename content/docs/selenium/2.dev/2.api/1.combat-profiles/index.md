@@ -10,9 +10,9 @@ navigation:
 The Selenium API is unstable while Selenium is in alpha. The types and methods on this page may change between builds.
 ::
 
-A [CombatProfile](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile) defines the combat behavior of a [LivingEntity](jd:selenium:org.bukkit.entity.LivingEntity): how the entity behaves during combat, how it inflicts knockback to other entities, how its projectiles behave when launched and how its ender pearls behave on impact.
+A [CombatProfile](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile) defines the combat behavior of a [LivingEntity](jd:selenium:org.bukkit.entity.LivingEntity): how the entity behaves during combat, how it inflicts knockback to other entities, how its projectiles behave when launched, how its ender pearls behave on impact and how much exhaustion its actions cause.
 
-Every profile is identified by a unique [Key](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#key()) and has a [display name](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#displayName()) used for UI elements. Profiles are registered once, while the server bootstraps, and are immutable.
+Every profile is identified by a unique [Key](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#key()) and has a [display name](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#displayName()) used for UI elements. Profiles registered by plugins are registered once, while the server bootstraps, and are immutable. Server owners can also create profiles as [configuration files](/docs/selenium/admin/reference/configuration/combat-profiles), which Selenium registers under the `selenium` namespace and can reload while the server runs.
 
 ## Built-in profiles
 
@@ -26,7 +26,7 @@ Selenium always registers three profiles. Their keys are constants of [CombatPro
 
 ## Profile properties
 
-A profile groups three sub-profiles and a set of single values. Each row is a method of [CombatProfile](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile). The key is given when the profile is created; every other row can be set on the [builder](#the-builder).
+A profile groups four sub-profiles and a set of single values. Each row is a method of [CombatProfile](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile). The key is given when the profile is created; every other row can be set on the [builder](#the-builder).
 
 | Method | Type | Meaning |
 |---|---|---|
@@ -35,6 +35,7 @@ A profile groups three sub-profiles and a set of single values. Each row is a me
 | [knockback()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#knockback()) | `KnockbackProfile<?>` | Knockback behavior, see [Knockback](/docs/selenium/dev/api/combat-profiles/knockback). |
 | [projectile()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#projectile()) | `ProjectileProfile` | Projectile behavior, see [Projectiles](/docs/selenium/dev/api/combat-profiles/projectiles). |
 | [pearl()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#pearl()) | `PearlProfile` | Ender pearl behavior, see [Ender pearls](/docs/selenium/dev/api/combat-profiles/pearls). |
+| [exhaustion()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#exhaustion()) | `ExhaustionProfile` | Exhaustion caused by actions, see [Exhaustion](/docs/selenium/dev/api/combat-profiles/exhaustion). |
 | [allowsAttributeSwapping()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#allowsAttributeSwapping()) | `boolean` | Whether the owner can swap attributes between items: hitting right after switching items uses the attributes of the previous item (MC-28289). |
 | [hasSaturationBoost()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#hasSaturationBoost()) | `boolean` | Whether the owner regenerates health faster while their hunger bar is full and they have saturation. |
 | [allowsSprintCriticalHits()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#allowsSprintCriticalHits()) | `boolean` | Whether the owner can land critical hits while sprinting. |
@@ -42,14 +43,13 @@ A profile groups three sub-profiles and a set of single values. Each row is a me
 | [allowsOffhand()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#allowsOffhand()) | `boolean` | Whether the owner can use their offhand. |
 | [ignoresZeroDamageHits()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#ignoresZeroDamageHits()) | `boolean` | Whether hits that deal no damage are ignored completely, without hurt animation or knockback. |
 | [jumpResetsVerticalVelocity()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#jumpResetsVerticalVelocity()) | `boolean` | Whether jumping sets the vertical velocity to the jump velocity, even if it was higher before. When disabled, jumping right after being knocked back keeps the higher velocity. |
-| [entityInteractionRange()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#entityInteractionRange()) | `double` | Distance from which the owner can hit and interact with other entities. |
+| [ascentResetsFallDistance()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#ascentResetsFallDistance()) | `boolean` | Whether moving upwards resets the fall distance. When disabled, fall damage counts from the highest point reached, even after being lifted back up mid-fall. |
 | [negligibleMovementThreshold()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#negligibleMovementThreshold()) | `double` | Velocity per axis below which movement is considered negligible and is reset to 0. |
 | [regenerationExhaustion()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#regenerationExhaustion()) | `float` | Exhaustion caused by naturally regenerating health. |
 | [criticalDamageMultiplier()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#criticalDamageMultiplier()) | `float` | Damage multiplier applied when landing a critical hit. |
 | [invulnerabilityTicks()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#invulnerabilityTicks()) | `int` | Ticks during which an entity cannot be damaged again after being hit. |
 | [maxFireTicksPerContact()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile#maxFireTicksPerContact()) | `int` | Maximum number of fire ticks added when in contact with fire. The number added is random, between 1 and this value. |
 
-The Javadoc does not list the values of the built-in profiles.
 
 ## Registering a profile
 
@@ -89,12 +89,12 @@ The registrar offers three methods:
 - [register(Key, Consumer)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfiles#register(net.kyori.adventure.key.Key,java.util.function.Consumer)) creates a builder, passes it to the consumer, builds the profile and registers it, as in the example.
 
 ::caution
-Keys under the `minecraft` and `selenium` namespaces are reserved. `register` throws an `IllegalArgumentException` for a key in either namespace.
+Keys under the `minecraft` and `selenium` namespaces are reserved: `minecraft` for the built-in profiles and `selenium` for the profiles server owners create as configuration files. `builder` and `register` throw an `IllegalArgumentException` for a key in either namespace.
 ::
 
 ### The builder
 
-A builder starts with the values of [CombatProfileKeys.LEGACY](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfileKeys#LEGACY), so only what differs has to be set. [copyOf(Key)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#copyOf(net.kyori.adventure.key.Key)) copies every value of an already registered profile, including the built-in ones, and throws an `IllegalArgumentException` if no profile is registered under the key.
+A builder starts with the values of [CombatProfileKeys.LEGACY](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfileKeys#LEGACY), so only what differs has to be set. [copyOf(Key)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#copyOf(net.kyori.adventure.key.Key)) copies every value of an already registered profile and throws an `IllegalArgumentException` if no profile is registered under the key. While the event runs only the built-in profiles are registered: the profiles of plugins are added once the event is over, and configured profiles are loaded later, so neither can be copied.
 
 Every property in the [table above](#profile-properties) from `allowsAttributeSwapping()` to `maxFireTicksPerContact()`, and `displayName()`, has a builder setter of the same name that takes the same type. The key has no setter: it is the one passed to `builder(Key)` or `register(Key, Consumer)`. The sub-profiles are set with:
 
@@ -107,6 +107,8 @@ Every property in the [table above](#profile-properties) from `allowsAttributeSw
 | [projectile(ProjectileProfile)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#projectile(com.moonlightpowered.selenium.combat.projectile.ProjectileProfile)) | Sets an already built projectile profile. |
 | [pearl(Consumer)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#pearl(java.util.function.Consumer)) | Configures the pearl profile, starting from the current values. See [Ender pearls](/docs/selenium/dev/api/combat-profiles/pearls). |
 | [pearl(PearlProfile)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#pearl(com.moonlightpowered.selenium.combat.pearl.PearlProfile)) | Sets an already built pearl profile. |
+| [exhaustion(Consumer)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#exhaustion(java.util.function.Consumer)) | Configures the exhaustion profile, starting from the current values. See [Exhaustion](/docs/selenium/dev/api/combat-profiles/exhaustion). |
+| [exhaustion(ExhaustionProfile)](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#exhaustion(com.moonlightpowered.selenium.combat.exhaustion.ExhaustionProfile)) | Sets an already built exhaustion profile. |
 
 [build()](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfile$Builder#build()) returns a new immutable profile. Builders are obtained from the [CombatProfiles](jd:selenium:com.moonlightpowered.selenium.combat.CombatProfiles) registrar.
 
@@ -118,6 +120,7 @@ Because profiles are immutable, a plugin that needs to change values at runtime,
 package com.example.yourplugin;
 
 import com.moonlightpowered.selenium.combat.CombatProfile;
+import com.moonlightpowered.selenium.combat.exhaustion.ExhaustionProfile;
 import com.moonlightpowered.selenium.combat.knockback.KnockbackProfile;
 import com.moonlightpowered.selenium.combat.pearl.PearlProfile;
 import com.moonlightpowered.selenium.combat.projectile.ProjectileProfile;
@@ -145,6 +148,7 @@ public final class ReloadableCombatProfile implements CombatProfile {
     @Override public KnockbackProfile<?> knockback() { return this.snapshot.knockback(); }
     @Override public ProjectileProfile projectile() { return this.snapshot.projectile(); }
     @Override public PearlProfile pearl() { return this.snapshot.pearl(); }
+    @Override public ExhaustionProfile exhaustion() { return this.snapshot.exhaustion(); }
     @Override public boolean allowsAttributeSwapping() { return this.snapshot.allowsAttributeSwapping(); }
     @Override public boolean hasSaturationBoost() { return this.snapshot.hasSaturationBoost(); }
     @Override public boolean allowsSprintCriticalHits() { return this.snapshot.allowsSprintCriticalHits(); }
@@ -152,7 +156,7 @@ public final class ReloadableCombatProfile implements CombatProfile {
     @Override public boolean allowsOffhand() { return this.snapshot.allowsOffhand(); }
     @Override public boolean ignoresZeroDamageHits() { return this.snapshot.ignoresZeroDamageHits(); }
     @Override public boolean jumpResetsVerticalVelocity() { return this.snapshot.jumpResetsVerticalVelocity(); }
-    @Override public double entityInteractionRange() { return this.snapshot.entityInteractionRange(); }
+    @Override public boolean ascentResetsFallDistance() { return this.snapshot.ascentResetsFallDistance(); }
     @Override public double negligibleMovementThreshold() { return this.snapshot.negligibleMovementThreshold(); }
     @Override public float regenerationExhaustion() { return this.snapshot.regenerationExhaustion(); }
     @Override public float criticalDamageMultiplier() { return this.snapshot.criticalDamageMultiplier(); }
@@ -163,18 +167,28 @@ public final class ReloadableCombatProfile implements CombatProfile {
 
 The snapshot can be any `CombatProfile`, such as one built with the builder during bootstrap or the plugin's own implementation.
 
+The invulnerability duration is stored on the entity when a profile is assigned. After replacing the snapshot with one that changes `invulnerabilityTicks()`, assign the profile again with `setCombatProfile(key)` to every entity that uses it, so the new value reaches them.
+
 ## Reading and assigning profiles
 
-The [Server](jd:selenium:org.bukkit.Server), [World](jd:selenium:org.bukkit.World) and [LivingEntity](jd:selenium:org.bukkit.entity.LivingEntity) interfaces have these additions:
+The [Server](jd:selenium:org.bukkit.Server) and [LivingEntity](jd:selenium:org.bukkit.entity.LivingEntity) interfaces have these additions:
 
 | Method | Returns |
 |---|---|
 | [Server#getCombatProfile(Key)](jd:selenium:org.bukkit.Server#getCombatProfile(net.kyori.adventure.key.Key)) | The profile registered under the key, or `null` if there is none. |
-| [Server#getCombatProfiles()](jd:selenium:org.bukkit.Server#getCombatProfiles()) | Every combat profile registered in the server, as a `Collection<CombatProfile>`. |
+| [Server#getCombatProfiles()](jd:selenium:org.bukkit.Server#getCombatProfiles()) | Every combat profile registered in the server, as an unmodifiable `Collection<CombatProfile>`. |
+| [Server#getDefaultCombatProfile()](jd:selenium:org.bukkit.Server#getDefaultCombatProfile()) | The default profile defined in `selenium-global.yml`, which entities spawn with when no profile has been assigned to them yet. |
 | [Server#getFallbackCombatProfile()](jd:selenium:org.bukkit.Server#getFallbackCombatProfile()) | The fallback profile defined in `selenium-global.yml`, used when the source of an effect isn't an entity. |
-| [World#getDefaultCombatProfile()](jd:selenium:org.bukkit.World#getDefaultCombatProfile()) | The profile entities spawn with in this world, defined in `selenium-world.yml`. |
 | [LivingEntity#getCombatProfile()](jd:selenium:org.bukkit.entity.LivingEntity#getCombatProfile()) | The entity's combat profile. |
 | [LivingEntity#setCombatProfile(Key)](jd:selenium:org.bukkit.entity.LivingEntity#setCombatProfile(net.kyori.adventure.key.Key)) | Nothing. Assigns the profile registered under the key; throws an `IllegalArgumentException` if no profile is registered under it. |
+
+::note
+The default profile is global again: `World#getDefaultCombatProfile()` was removed, use `Server#getDefaultCombatProfile()`.
+::
+
+The profiles of the server include the three built-in ones, the ones registered by plugins and the ones [configured as files](/docs/selenium/admin/reference/configuration/combat-profiles), whose keys are under the `selenium` namespace. Configured profiles can be created and deleted while the server runs, so look a profile up when it is needed instead of keeping the instance.
+
+The key of an entity's profile is saved with the entity. An entity that loads with the key of a profile that no longer exists gets the default profile. When a configured profile is deleted, the loaded entities that use it are moved to the default profile.
 
 ```java [PracticeCommand.java]
 package com.example.yourplugin;
@@ -204,8 +218,8 @@ public final class PracticeCommand {
 
 [EntityCombatProfileChangeEvent](jd:selenium:com.moonlightpowered.selenium.event.entity.EntityCombatProfileChangeEvent) is an [EntityEvent](jd:selenium:org.bukkit.event.entity.EntityEvent) that can be cancelled. [getCombatProfileKey()](jd:selenium:com.moonlightpowered.selenium.event.entity.EntityCombatProfileChangeEvent#getCombatProfileKey()) returns the `Key` associated with the combat profile, and `getEntity()` returns the entity as an [Entity](jd:selenium:org.bukkit.entity.Entity).
 
-::note
-The event class has no documentation yet. When it is called, and whether cancelling it keeps the entity's previous profile, is not documented yet.
+::caution
+The event is part of the API, but the current Selenium source does not call it yet: `setCombatProfile(Key)` and `/selenium profile assign` change the profile without it. A listener for it compiles and registers, and is not called.
 ::
 
 ```java [CombatProfileListener.java]

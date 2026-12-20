@@ -57,7 +57,7 @@ It is also useful for game modes that do not need that level of fidelity, such a
   icon: i-lucide-server
   to: /docs/selenium/admin/getting-started/installation
   ---
-  Install Selenium, migrate an existing server and configure it.
+  Install Selenium, migrate an existing server, configure it and tune combat profiles with files or commands.
   :::
 
   :::card
@@ -66,6 +66,6 @@ It is also useful for game modes that do not need that level of fidelity, such a
   icon: i-lucide-code-xml
   to: /docs/selenium/dev/getting-started/project-setup
   ---
-  Add the Selenium API to a plugin and use combat profiles, knockback, projectile and ender pearl behavior.
+  Add the Selenium API to a plugin and use combat profiles, knockback, projectile, ender pearl and exhaustion behavior.
   :::
 ::
