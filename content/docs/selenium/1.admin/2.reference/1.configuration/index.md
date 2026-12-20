@@ -1,32 +1,33 @@
 ---
 title: Configuration
-description: Selenium's configuration files.
+description: An overview of Selenium's configuration files.
 since: '26.3'
 navigation:
   icon: i-lucide-settings
 ---
 
-Selenium adds its own configuration files to the ones Paper uses:
+::note
+Selenium only adds the files below. Every other file is documented in the [Paper documentation](https://docs.papermc.io/paper/reference/configuration/).
+::
 
-- `selenium-global.yml` holds the settings that apply to the whole server, see [Global configuration](/docs/selenium/admin/reference/configuration/global-configuration). It defines, among other things, the combat profile entities spawn with and the fallback combat profile used when the source of an effect is not an entity.
-- `selenium-world.yml` holds settings per world, see [World configuration](/docs/selenium/admin/reference/configuration/world-configuration).
-- The `combat` folder holds one file per combat profile, see [Combat profiles](/docs/selenium/admin/reference/configuration/combat-profiles). A combat profile defines how combat behaves for the entities that use it: knockback, projectiles, ender pearls, exhaustion and more.
+- `config/`
+  - [`selenium-global.yml`](/docs/selenium/admin/reference/configuration/global-configuration)
+  - [`selenium-world-defaults.yml`](/docs/selenium/admin/reference/configuration/world-configuration)
+  - `combat/<type>/<name>.yml` stores the [combat profile](/docs/selenium/admin/reference/configuration/combat-profiles) with the key `selenium:<name>`
+- `world/dimensions/<namespace>/<key>/`
+  - [`selenium-world.yml`](#per-world-configuration) stores [configuration values](/docs/selenium/admin/reference/configuration/world-configuration) that apply only to the world with the key `namespace:key`
 
-The default and the fallback combat profile can be read by plugins, see [Combat profiles](/docs/selenium/dev/api/combat-profiles#reading-and-assigning-profiles).
+## Per-world configuration
 
-## File locations
+Per-world configuration works the same way as in Paper: everything stored within `selenium-world-defaults.yml` can be overridden per world, and all configuration not explicitly defined for a world is inherited from it.
 
-Everything is in the same `config` folder Paper keeps its own configuration in, except for the files of single worlds:
+To set a value for a specific world, edit `selenium-world.yml` within the world folder and only copy the exact value you want to change:
 
-| File | Location | Applies to |
-|---|---|---|
-| `selenium-global.yml` | `config` | The whole server. |
-| `selenium-world-defaults.yml` | `config` | All worlds. |
-| `selenium-world.yml` | The folder of each world | That world only. It may start empty and holds settings that override the ones in `selenium-world-defaults.yml`. |
-| `combat/<type>/<name>.yml` | `config` | The combat profile `selenium:<name>`. |
-
-Selenium writes the global file, the world defaults file and the `combat` folders when the server starts, with a comment on every option.
+```yaml [world/dimensions/minecraft/the_nether/selenium-world.yml]
+entities:
+  can-items-float-in-lava: false
+```
 
 ## Reloading
 
-`/selenium reload` reads all of them again: the global configuration, the configuration of every world and every combat profile file. See [Commands](/docs/selenium/admin/reference/commands#selenium-reload).
+The [`/selenium reload`](/docs/selenium/admin/reference/commands#reload) command reloads all of these files.
