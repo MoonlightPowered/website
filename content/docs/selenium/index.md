@@ -42,6 +42,15 @@ It is also useful for game modes that do not need that level of fidelity, such a
 
   :::card
   ---
+  title: Design
+  icon: i-lucide-compass
+  to: /docs/selenium/design/overview
+  ---
+  What the server-only design means for players, and the choices made for content that did not exist in 1.8.
+  :::
+
+  :::card
+  ---
   title: Development
   icon: i-lucide-code-xml
   to: /docs/selenium/dev/getting-started/project-setup
