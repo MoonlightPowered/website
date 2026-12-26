@@ -17,7 +17,7 @@ javadocs:
 notice:
   color: warning
   title: Early development
-  description: Selenium is in its early stages and is not recommended for production use. It does not yet match 1.8 combat behavior 1:1.
+  description: Developer API and configurations may change until it reaches its first BETA release.
 hero:
   headline: Legacy Combat
 features:
