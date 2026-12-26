@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import type { ReleaseSummary } from '../../shared/types/sandrone'
-import { dependencyMarkdown, MOONLIGHT_REPOSITORY_URL, releaseVersion } from '../../app/utils/dependency'
+import { buildPrefix, dependencyMarkdown, MOONLIGHT_REPOSITORY_URL, releaseVersion } from '../../app/utils/dependency'
 
 const coordinates = { group: 'com.moonlightpowered.selenium', artifact: 'selenium-api', version: '26.3.build.42-alpha' }
+
+describe('buildPrefix', () => {
+  it('cuts the build number and channel', () => {
+    expect(buildPrefix('26.4.1.build.12-alpha')).toBe('26.4.1.build')
+    expect(buildPrefix('26.3.build.42')).toBe('26.3.build')
+    expect(buildPrefix('1.2.0')).toBeNull()
+  })
+})
 
 describe('dependencyMarkdown', () => {
   const markdown = dependencyMarkdown(coordinates)
@@ -15,16 +23,30 @@ describe('dependencyMarkdown', () => {
     expect(markdown).toContain('```xml [Maven]')
   })
 
-  it('fills in the repository and the version in every snippet', () => {
+  it('fills in the repository and the newest build of the version in every snippet', () => {
     expect(markdown.split(MOONLIGHT_REPOSITORY_URL)).toHaveLength(4)
-    expect(markdown).toContain('compileOnly("com.moonlightpowered.selenium:selenium-api:26.3.build.42-alpha")')
-    expect(markdown).toContain('compileOnly \'com.moonlightpowered.selenium:selenium-api:26.3.build.42-alpha\'')
-    expect(markdown).toContain('<version>26.3.build.42-alpha</version>')
+    expect(markdown).toContain('compileOnly("com.moonlightpowered.selenium:selenium-api:26.3.build.+")')
+    expect(markdown).toContain('compileOnly \'com.moonlightpowered.selenium:selenium-api:26.3.build.+\'')
+    expect(markdown).toContain('<version>[26.3.build,)</version>')
     expect(markdown).toContain('<scope>provided</scope>')
+  })
+
+  it('keeps a version without a build part as it is', () => {
+    const plain = dependencyMarkdown({ ...coordinates, version: '1.2.0' })
+    expect(plain).toContain('selenium-api:1.2.0")')
+    expect(plain).toContain('<version>1.2.0</version>')
   })
 
   it('accepts another repository', () => {
     expect(dependencyMarkdown({ ...coordinates, repository: 'https://repo.example/x' })).not.toContain(MOONLIGHT_REPOSITORY_URL)
+  })
+
+  it('leaves the repository out with dependencyOnly', () => {
+    const dependencyOnly = dependencyMarkdown({ ...coordinates, dependencyOnly: true })
+    expect(dependencyOnly).not.toContain(MOONLIGHT_REPOSITORY_URL)
+    expect(dependencyOnly).not.toContain('repositories')
+    expect(dependencyOnly).toContain('```kotlin [Gradle (Kotlin)]\ndependencies {')
+    expect(dependencyOnly).toContain('<scope>provided</scope>')
   })
 })
 
