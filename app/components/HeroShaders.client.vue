@@ -1,5 +1,11 @@
 <script setup lang="ts">
 import { Shader, Pixelate, Plasma, SineWave } from 'shaders/vue'
+
+// The plasma fades into the page background, so both of its colors follow the color mode.
+const colorMode = useColorMode()
+const colors = computed(() => colorMode.value === 'dark'
+  ? { a: '#31E3F0', b: '#09090b' }
+  : { a: '#0891b2', b: '#ffffff' })
 </script>
 
 <template>
@@ -21,8 +27,8 @@ import { Shader, Pixelate, Plasma, SineWave } from 'shaders/vue'
     >
       <Plasma
         :balance="57"
-        color-a="#31E3F0"
-        color-b="#09090b"
+        :color-a="colors.a"
+        :color-b="colors.b"
         :contrast="1.6"
         :density="3.3"
         :intensity="1.8"

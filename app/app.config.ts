@@ -33,6 +33,11 @@ export default defineAppConfig({
         variant: 'solid' as const,
         class: 'hover:bg-primary active:bg-primary shadow-[0_0_20px_var(--btn-glow)] hover:shadow-[0_0_30px_var(--btn-glow-hover)] hover:-translate-y-px active:translate-y-0 [--btn-glow:color-mix(in_oklch,var(--ui-primary)_25%,transparent)] [--btn-glow-hover:color-mix(in_oklch,var(--ui-primary)_35%,transparent)]'
       }, {
+        // Light mode: bg-elevated is nearly white, so only the label would show without an edge and a shadow.
+        color: 'neutral' as const,
+        variant: 'soft' as const,
+        class: 'shadow-sm ring ring-inset ring-default dark:shadow-none dark:ring-0'
+      }, {
         size: 'xs' as const,
         square: false,
         class: { base: 'px-3' }

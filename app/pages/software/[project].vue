@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  colorMode: 'dark'
-})
-
 const route = useRoute()
 const { data: project } = await useProject(() => String(route.params.project))
 
@@ -26,7 +22,7 @@ const links = computed(() => [
   ...(project.value.docs
     ? [{ label: 'Documentation', color: 'neutral' as const, size: 'xl' as const, icon: 'i-mdi-book', variant: 'soft' as const, to: `/docs/${project.value.key}` }]
     : []),
-  { label: 'GitHub', color: 'neutral' as const, size: 'xl' as const, icon: 'i-mdi-github', variant: 'ghost' as const, to: repositoryUrl.value, target: '_blank' as const }
+  { label: 'GitHub', color: 'neutral' as const, size: 'xl' as const, icon: 'i-mdi-github', variant: 'ghost' as const, to: repositoryUrl.value, target: '_blank' as const, class: 'shadow-sm ring ring-inset ring-default dark:shadow-none dark:ring-0' }
 ])
 
 const closingLinks = computed(() => [

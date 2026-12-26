@@ -113,7 +113,7 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
         class="hidden lg:flex"
       />
 
-      <UColorModeButton v-if="isDocs" />
+      <UColorModeButton />
 
       <UButton
         icon="i-mdi-discord"

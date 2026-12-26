@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  colorMode: 'dark'
-})
-
 const route = useRoute()
 const { data: project } = await useProject(() => String(route.params.project))
 const { release, state } = await useProjectRelease(project)
@@ -37,7 +33,7 @@ useSeoMeta({
   ogDescription: description
 })
 
-type Link = { label: string, icon: string, to: string, color: 'primary' | 'neutral', variant: 'solid' | 'soft' | 'ghost', target?: '_blank', trailingIcon?: string }
+type Link = { label: string, icon: string, to: string, color: 'primary' | 'neutral', variant: 'solid' | 'soft' | 'ghost', target?: '_blank', trailingIcon?: string, class?: string }
 
 const explorerLink = computed<Link | null>(() => explorerUrl.value
   ? { label: 'Build explorer', icon: 'i-mdi-compass-outline', trailingIcon: 'i-lucide-arrow-up-right', to: explorerUrl.value, color: 'primary', variant: 'solid', target: '_blank' }
@@ -48,7 +44,7 @@ const releasesLink = computed<Link>(() => ({ label: 'GitHub releases', icon: 'i-
 const links = computed<Link[]>(() => [
   ...(explorerLink.value ? [explorerLink.value] : []),
   ...(project.value.docs ? [{ label: 'Documentation', icon: 'i-mdi-book', to: `/docs/${project.value.key}`, color: 'neutral' as const, variant: 'soft' as const }] : []),
-  { label: 'GitHub', icon: 'i-mdi-github', to: repositoryUrl.value ?? githubUrl, color: 'neutral', variant: 'ghost', target: '_blank' }
+  { label: 'GitHub', icon: 'i-mdi-github', to: repositoryUrl.value ?? githubUrl, color: 'neutral', variant: 'ghost', target: '_blank', class: 'shadow-sm ring ring-inset ring-default dark:shadow-none dark:ring-0' }
 ])
 
 /** What replaces the release card in every state but `ok`. */

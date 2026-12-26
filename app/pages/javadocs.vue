@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  colorMode: 'dark'
-})
-
 // Javadocs are off until NUXT_PUBLIC_JAVADOCS_URL is set: the page does not exist.
 if (!useJavadocUrl().enabled) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })

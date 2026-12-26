@@ -20,7 +20,7 @@
 }
 
 /*
- * Light mode only appears on docs pages; cyan-500/600 are too pale for link text on white (WCAG AA needs 4.5:1).
+ * cyan-500/600 are too pale for link text on white (WCAG AA needs 4.5:1).
  * Nuxt UI's default "dimmed" text is below 4.5:1 on both backgrounds, so it is one step darker/lighter here.
  */
 :root {
@@ -41,4 +41,13 @@
 /* Long fully qualified names in inline code (docs) must wrap (not in tables, which scroll in their wrapper) instead of widening the page on narrow screens. */
 :not(pre, td, th) > code {
   overflow-wrap: anywhere;
+}
+
+/* Landing hero title: the shimmer needs dark stops on a light background and pale stops on a dark one. */
+@utility hero-shimmer {
+  background-image: linear-gradient(135deg, var(--ui-color-primary-800), var(--ui-color-primary-700), var(--ui-color-primary-600), var(--ui-color-primary-500), var(--ui-color-primary-600), var(--ui-color-primary-700), var(--ui-color-primary-800));
+
+  .dark & {
+    background-image: linear-gradient(135deg, var(--ui-color-primary-400), var(--ui-color-primary-300), var(--ui-color-primary-200), var(--ui-color-primary-100), var(--ui-color-primary-200), var(--ui-color-primary-300), var(--ui-color-primary-400));
+  }
 }

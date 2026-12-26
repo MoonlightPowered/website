@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 
-definePageMeta({
-  colorMode: 'dark'
-})
-
 const { data: page } = await useAsyncData('index', () => queryCollection('content').first())
 if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
@@ -93,7 +89,7 @@ onMounted(() => {
             color="neutral"
             variant="soft"
             :label="page.hero.headline"
-            class="rounded-full px-3 py-1.5 gap-1.5 bg-white/5 backdrop-blur-sm"
+            class="rounded-full px-3 py-1.5 gap-1.5 dark:bg-white/5 backdrop-blur-sm"
           >
             <template #leading>
               <UChip
@@ -116,11 +112,8 @@ onMounted(() => {
           <br v-if="heroTitle.secondary">
           <span
             v-if="heroTitle.secondary"
-            class="animate-shimmer bg-size-[200%_auto] bg-clip-text text-transparent"
-            :style="{
-              backgroundImage: 'linear-gradient(135deg, var(--color-primary-400), var(--color-primary-300), var(--color-primary-200), var(--color-primary-100), var(--color-primary-200), var(--color-primary-300), var(--color-primary-400))',
-              animationDuration: '10s'
-            }"
+            class="hero-shimmer animate-shimmer bg-size-[200%_auto] bg-clip-text text-transparent"
+            :style="{ animationDuration: '10s' }"
           >
             {{ heroTitle.secondary }}
           </span>

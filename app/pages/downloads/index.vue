@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  colorMode: 'dark'
-})
-
 const title = 'Downloads'
 const description = 'The latest build of every Moonlight project. Older builds live in the build explorer.'
 
