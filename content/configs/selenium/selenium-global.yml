@@ -1,0 +1,21 @@
+_version:
+  default: "1"
+
+combat:
+  default-profile:
+    default: minecraft:legacy
+    description: |-
+      Combat profile that entities spawn with when no profile has been assigned to them yet
+      This does not apply to already existing entities
+  fallback-profile:
+    default: minecraft:legacy
+    description: |-
+      Combat profile used when applying effects such as knockback when the damage source is not an entity
+      For example: Arrows fired from a dispenser
+
+ticking:
+  max-server-ticks-without-client-ticks:
+    default: disabled
+    description: |-
+      Modern Minecraft ticks players independently from their connection, 1.8 does it when the
+      server receives a move packet. Might cause players to not tick under high ping.

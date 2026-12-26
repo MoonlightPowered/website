@@ -65,6 +65,16 @@ export const collections = {
       links: z.array(createLinkSchema()).optional()
     })
   }),
+  /*
+   * Configuration file references shown by `::config` (`content/configs/<project>/**.yml`). Each file mirrors the
+   * real config: a setting is `{ default, description? }`, anything else is a section. The tree has no fixed keys,
+   * so nothing is declared here and Nuxt Content keeps it in `meta` (see `app/utils/config-tree.ts`).
+   */
+  configs: defineCollection({
+    source: 'configs/**/*.yml',
+    type: 'data',
+    schema: z.object({})
+  }),
   projects: defineCollection({
     source: 'projects/*.yml',
     type: 'data',

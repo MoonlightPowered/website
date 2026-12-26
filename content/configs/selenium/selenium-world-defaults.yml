@@ -1,0 +1,10 @@
+_version:
+  default: "1"
+
+entities:
+  can-items-float-in-water:
+    default: "true"
+    description: Should items float in water (introduced in 1.13)
+  can-items-float-in-lava:
+    default: "true"
+    description: Should items float in lava (introduced in 1.16)
