@@ -24,10 +24,6 @@ services:
       # Set it to an internal address when Sandrone runs on the same host or network, e.g. http://sandrone-server:8080
       # NUXT_SANDRONE_API_BASE: ""
 
-      # Secret of the Sandrone webhook (whsec_...). Empty: POST /api/webhooks/sandrone answers 503 and cached
-      # downloads data simply expires after five minutes.
-      # NUXT_SANDRONE_WEBHOOK_SECRET: ""
-
       # Base URL for javadoc links (registry `javadocs[].path` entries and `jd:` links in the docs are appended to it).
       # Empty (the default): javadocs are off, with no /javadocs page, no javadoc links or buttons, and `jd:` references
       # in the docs shown as plain text. Set it to turn them all on.

@@ -23,7 +23,6 @@ All values are read at runtime (see `.env.example` and `docker-compose.example.y
 | `NUXT_PUBLIC_SITE_URL` | `https://moonlightpowered.com` | canonical URLs, OG tags, sitemap |
 | `NUXT_PUBLIC_SANDRONE_URL` | `https://sandrone.moonlightpowered.com` | Build explorer links |
 | `NUXT_SANDRONE_API_BASE` | empty (uses the Sandrone URL) | server-side GraphQL calls |
-| `NUXT_SANDRONE_WEBHOOK_SECRET` | empty | verifies Sandrone webhooks (503 when empty) |
 | `NUXT_PUBLIC_JAVADOCS_URL` | empty (javadocs off) | base for javadoc links; example `https://repo.moonlightpowered.com/javadoc/releases` |
 | `NUXT_PUBLIC_DISCORD_URL` | `https://discord.biquaternions.me` | header, footer, contribute |
 | `NUXT_PUBLIC_GITHUB_URL` | `https://github.com/MoonlightPowered` | header, footer |
@@ -111,17 +110,9 @@ location / {
 }
 ```
 
-### Sandrone webhook (optional)
-
-Without it, downloads data is cached for five minutes and then refreshed in the background. With it, a new build shows up immediately:
-
-1. In Sandrone, register a webhook with the URL `https://moonlightpowered.com/api/webhooks/sandrone`. The site acts on `build.published`, `build.promoted`, `version.created`, `version.updated` and `project.updated`; other events are acknowledged and ignored.
-2. Sandrone shows the signing secret (`whsec_...`) once. Put it in `NUXT_SANDRONE_WEBHOOK_SECRET` (an environment variable or your secret store, never the repository) and restart the container.
-3. While the variable is empty, the endpoint answers 503. With it, a correctly signed request gets 202 and purges that project's cached release; a bad signature or a timestamp more than five minutes off gets 401.
-
 ### Bun (experimental)
 
-`Dockerfile.bun` builds the same site for Bun (`oven/bun:1`, Nitro preset `bun`, Nuxt Content on `bun:sqlite`): dependencies come from pnpm so they match the lockfile, the build and the server run under Bun. Trial on 2026-11-29 with Bun 1.4.5: the image builds (about 447 MB), and `/`, `/docs/selenium/dev/api/combat-profiles/knockback`, docs search, `/api/downloads/selenium` (against the dev mock) and the webhook signature check (202 signed, 401 bad signature) all pass, as do image optimisation and running as the non-root `bun` user. It is not the default: Node stays the supported runtime and the only image CI publishes.
+`Dockerfile.bun` builds the same site for Bun (`oven/bun:1`, Nitro preset `bun`, Nuxt Content on `bun:sqlite`): dependencies come from pnpm so they match the lockfile, the build and the server run under Bun. Trial on 2026-11-29 with Bun 1.4.5: the image builds (about 447 MB), and `/`, `/docs/selenium/dev/api/combat-profiles/knockback`, docs search and `/api/downloads/selenium` (against the dev mock) all pass, as do image optimisation and running as the non-root `bun` user. It is not the default: Node stays the supported runtime and the only image CI publishes.
 
 ```bash
 docker build -f Dockerfile.bun -t moonlight-website:bun .

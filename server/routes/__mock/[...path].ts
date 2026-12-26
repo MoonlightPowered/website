@@ -120,7 +120,7 @@ export default defineEventHandler(async (event) => {
 
   if (path === 'stats' && method === 'GET') return state
 
-  // what Nitro's cache storage holds (how invalidateProjectRelease's key format was checked)
+  // what Nitro's cache storage holds
   if (path === 'cache-keys' && method === 'GET') return useStorage('cache').getKeys()
 
   if (path === 'fail' && method === 'POST') {

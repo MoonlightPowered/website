@@ -72,8 +72,6 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // NUXT_SANDRONE_API_BASE: server-side GraphQL base URL. Empty: falls back to public.sandroneUrl.
     sandroneApiBase: '',
-    // NUXT_SANDRONE_WEBHOOK_SECRET: verifies Sandrone webhooks. Empty: the endpoint answers 503.
-    sandroneWebhookSecret: '',
     public: {
       siteUrl: 'https://moonlightpowered.com',
       sandroneUrl: 'https://sandrone.moonlightpowered.com',

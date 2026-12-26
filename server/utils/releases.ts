@@ -130,9 +130,6 @@ export async function fetchProjectRelease(sandroneKey: string): Promise<ProjectR
 const MAX_AGE = 300
 const STALE_MAX_AGE = 86400
 
-export const RELEASE_CACHE_NAME = 'sandrone-release'
-const RELEASE_CACHE_GROUP = 'nitro/functions'
-
 /**
  * Cached `fetchProjectRelease`: fresh for 5 minutes, then served stale while a background request refreshes it.
  * A failed refresh keeps the stale entry (Nitro logs the error and leaves storage untouched). Nitro itself never
@@ -144,8 +141,7 @@ const RELEASE_CACHE_GROUP = 'nitro/functions'
 export const getProjectRelease = defineCachedFunction(
   fetchProjectRelease,
   {
-    name: RELEASE_CACHE_NAME,
-    group: RELEASE_CACHE_GROUP,
+    name: 'sandrone-release',
     getKey: (sandroneKey: string) => sandroneKey,
     maxAge: MAX_AGE,
     swr: true,
@@ -153,17 +149,3 @@ export const getProjectRelease = defineCachedFunction(
     validate: entry => entry.value !== undefined && Date.now() - (entry.mtime ?? 0) <= (MAX_AGE + STALE_MAX_AGE) * 1000
   }
 )
-
-/**
- * Storage key (in `useStorage('cache')`) of a project's cached release. Observed in dev after one call:
- * `nitro:functions:sandrone-release:<key>.json` (Nitro builds `/cache:<group>:<name>:<key>.json` and the storage
- * layer normalises `/` to `:`, the `cache` mount strips its prefix).
- */
-export function projectReleaseCacheKey(sandroneKey: string): string {
-  return `${RELEASE_CACHE_GROUP.replaceAll('/', ':')}:${RELEASE_CACHE_NAME}:${sandroneKey}.json`
-}
-
-/** Drops the cached release so the next call refetches from Sandrone. */
-export async function invalidateProjectRelease(sandroneKey: string): Promise<void> {
-  await useStorage('cache').removeItem(projectReleaseCacheKey(sandroneKey))
-}
